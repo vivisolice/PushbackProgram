@@ -378,17 +378,16 @@ void measure_offsets() {
 // . . .
 
 void backwards_score1(){
-  // chassis.moveDistance(-12_in);
-  // //chassis.set_drive_active(-100,0);
-  // chassis.set_drive_active(-90);
-  // chassis.moveDistance(2_in);
-  // chassis.set_drive_active(-90);
-  // chass.moveDistance(2_in); //or whatever distance needed to align
-  // chassis.set_drive_active(-90);
-  // chassis.moveDistance(3_in); //or however much needed to reach tube
-  // //activate tongue mech
-  // chassis.moveDistance(-12_in);
-  // //reverse tongue mech (puts balls in tube/long goal zone)
+  chassis.moveDistance(-12_in);
+  //chassis.set_drive_active(-100,0);
+  chassis.set_drive_active(-90);
+  chassis.moveDistance(2_in);
+  chassis.set_drive_active(-90);
+  chass.moveDistance(2_in); //or whatever distance needed to align
+  chassis.set_drive_active(-90);
+  chassis.moveDistance(3_in); //or however much needed to reach tube
+  //activate tongue mech
+  chassis.moveDistance(-12_in);
+  //reverse tongue mech (puts balls in tube/long goal zone)
 
 }
-
