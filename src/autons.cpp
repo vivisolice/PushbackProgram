@@ -390,4 +390,34 @@ void backwards_score1(){
   //chassis.moveDistance(-12_in);
   //reverse tongue mech (puts balls in tube/long goal zone)
 
+  chassis.pid_drive_set(-12_in, 100);
+  chassis.pid_turn_set(-90);
+  chassis.pid_drive_set(5_in, 100);
+  chassis.pid_turn_set(-90);
+  chassis.pid_drive_set(5_in, 100);
+  chassis.pid_turn_set(-90);
+  chassis.pid_drive_set(5_in, 100);
+  //pick up balls
+  chassis.pid_drive_set(-5_in, 100);
+  chassis.pid_drive_set(25_in, 100);
+  //drop off balls into long goal
+  chassis.pid_drive_set(-5_in, 100);
+  chassis.pid_turn_set(90);
+  chassis.pid_drive_set(10_in, 100);
+  chassis.pid_turn_set(-90);
+  chassis.pid_drive_set(40_in, 100);
+  chassis.pid_turn_set(90);
+  chassis.pid_drive_set(15_in, 100);
+  //drive into goal and pick red balls in the blue goal.
+  chassis.pid_turn_set(90);
+  chassis.pid_drive_set(30_in, 100);
+  chassis.pid_turn_set(120);
+  chassis.pid_drive_set(7_in, 100);
+  //drop off balls into lower center goal
+  chassis.pid_drive_set(-10_in, 100);
+  chassis.pid_turn_set(180);
+  //pick up red ball
+  chassis.pid_turn_set(180);
+  chassis.pid_drive_set(-10_in, 100);
+  //drop off red ball into lower goal
 }
