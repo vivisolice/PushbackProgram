@@ -399,11 +399,12 @@ void backwards_score1(){
   chassis.pid_drive_set(5_in, 100, true);
   intake.move(-127);
   chassis.pid_wait(); //pick up balls
-  chassis.pid_drive_set(-5_in, 100, true);
-  chassis.pid_drive_set(25_in, 100, true);
+  chassis.pid_drive_set(-10_in, 100, true);
+  intake.move(127); //drop balls
+  chassis.pid_drive_set(10_in, 100, true);
   //drop off balls into long goal
-  chassis.pid_drive_set(-5_in, 100, true);
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  //chassis.pid_drive_set(-5_in, 100, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
   chassis.pid_drive_set(10_in, 100, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
   chassis.pid_drive_set(40_in, 100, true);
