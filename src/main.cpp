@@ -9,7 +9,8 @@
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
     {1, -2, -3},     // Left Chassis Ports (negative port will reverse it!)
-    {4, 5, -6},  // Right Chassis Ports (negative port will reverse it!)
+    {4, 5, -6},  // Right Chassis Ports (negative port will reverse it!) 
+
 
     7,      // IMU Port
     4.125,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
@@ -256,7 +257,21 @@ void opcontrol() {
     // . . .
     // Put more user control code here!
     // . . .
+    if (master.get_digital(DIGITAL_R1)){
+      intake.move(-127);
+    }
+    else{
+      intake.move(0);
+    }
+
+    if (master.get_digital(DIGITAL_R2)){ // INTAKE AND OUT TAKE BUTTON CONTROLS 
+      intake.move(127);
+    }
+    else{
+      intake.move(0);
+    }
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
+
 }
