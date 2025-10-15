@@ -390,34 +390,34 @@ void backwards_score1(){
   //chassis.moveDistance(-12_in);
   //reverse tongue mech (puts balls in tube/long goal zone)
 
-  chassis.pid_drive_set(-12_in, 100);
-  chassis.pid_turn_set(-90);
-  chassis.pid_drive_set(5_in, 100);
-  chassis.pid_turn_set(-90);
-  chassis.pid_drive_set(5_in, 100);
-  chassis.pid_turn_set(-90);
-  chassis.pid_drive_set(5_in, 100);
+  chassis.pid_drive_set(-12_in, 100, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_drive_set(5_in, 100, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_drive_set(5_in, 100, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_drive_set(5_in, 100, true);
   //pick up balls
-  chassis.pid_drive_set(-5_in, 100);
-  chassis.pid_drive_set(25_in, 100);
+  chassis.pid_drive_set(-5_in, 100, true);
+  chassis.pid_drive_set(25_in, 100, true);
   //drop off balls into long goal
-  chassis.pid_drive_set(-5_in, 100);
-  chassis.pid_turn_set(90);
-  chassis.pid_drive_set(10_in, 100);
-  chassis.pid_turn_set(-90);
-  chassis.pid_drive_set(40_in, 100);
-  chassis.pid_turn_set(90);
-  chassis.pid_drive_set(15_in, 100);
+  chassis.pid_drive_set(-5_in, 100, true);
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_drive_set(10_in, 100, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_drive_set(40_in, 100, true);
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_drive_set(15_in, 100, true);
   //drive into goal and pick red balls in the blue goal.
-  chassis.pid_turn_set(90);
-  chassis.pid_drive_set(30_in, 100);
-  chassis.pid_turn_set(120);
-  chassis.pid_drive_set(7_in, 100);
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_drive_set(30_in, 100, true);
+  chassis.pid_turn_set(120_deg, TURN_SPEED);
+  chassis.pid_drive_set(7_in, 100, true);
   //drop off balls into lower center goal
-  chassis.pid_drive_set(-10_in, 100);
-  chassis.pid_turn_set(180);
+  chassis.pid_drive_set(-10_in, 100, true);
+  chassis.pid_turn_set(180_deg, TURN_SPEED);
   //pick up red ball
-  chassis.pid_turn_set(180);
-  chassis.pid_drive_set(-10_in, 100);
+  chassis.pid_turn_set(180_deg, TURN_SPEED);
+  chassis.pid_drive_set(-10_in, 100, true);
   //drop off red ball into lower goal
 }
