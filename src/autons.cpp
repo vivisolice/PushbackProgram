@@ -412,7 +412,7 @@ void autonomousSKills(){
   chassis.pid_turn_set(-45_deg, TURN_SPEED); //added
   //chassis.pid_turn_set(120_deg, TURN_SPEED);//?
   chassis.pid_drive_set(7_in, 100, true);
-  chassis.drive_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
   //drop off balls into lower center goal
   chassis.pid_drive_set(-10_in, 100, true);
   intake.move(-127); //should release the balls?

@@ -12,7 +12,7 @@ ez::Drive chassis(
     {4, 5, -6},  // Right Chassis Ports (negative port will reverse it!) 
 
 
-    7,      // IMU Port
+    8,      // IMU Port
     4.125,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     343);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
@@ -261,23 +261,15 @@ void opcontrol() {
     if (master.get_digital(DIGITAL_R1)){
       intake.move(-127);
     }
-    else{
-      intake.move(0);
-    }
-
-    if (master.get_digital(DIGITAL_R2)){ // INTAKE AND OUT TAKE BUTTON CONTROLS 
+    else if (master.get_digital(DIGITAL_R2)){
       intake.move(127);
     }
-    else if (master.get_digital(DIGITAL_R1)){
-      intake.move(-127);
-    }
     else{
       intake.move(0);
     }
-
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
 
 }
 
-autonomousSKills();
+void autonomousSKills();
