@@ -260,12 +260,26 @@ void opcontrol() {
     // . . .
     if (master.get_digital(DIGITAL_R1)){
       intake.move(-127);
+      ramp.move(-127);
     }
     else if (master.get_digital(DIGITAL_R2)){
       intake.move(127);
+      ramp.move(127);
     }
     else{
       intake.move(0);
+      ramp.move(0);
+    }
+
+
+    if (master.get_digital(DIGITAL_L2)){
+      flipper.move(127);
+    }
+    else if (master.get_digital(DIGITAL_L1)){
+    flipper.move(-127);
+    }
+    else{
+      flipper.move(0);
     }
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
