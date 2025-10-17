@@ -377,19 +377,8 @@ void measure_offsets() {
 // Make your own autonomous functions here!
 // . . .
 
-void backwards_score1(){
-  //chassis.moveDistance(-12_in);
-  //chassis.set_drive_active(-100,0);
-  //chassis.set_drive_active(-90);
-  //chassis.moveDistance(2_in);
-  //chassis.set_drive_active(-90);
-  //chass.moveDistance(2_in); //or whatever distance needed to align
-  //chassis.set_drive_active(-90);
-  //chassis.moveDistance(3_in); //or however much needed to reach tube
-  //activate tongue mech
-  //chassis.moveDistance(-12_in);
-  //reverse tongue mech (puts balls in tube/long goal zone)
-
+void autonomousSKills(){
+  
   chassis.pid_drive_set(-12_in, 100, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
   chassis.pid_drive_set(5_in, 100, true);
@@ -397,28 +386,69 @@ void backwards_score1(){
   chassis.pid_drive_set(5_in, 100, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
   chassis.pid_drive_set(5_in, 100, true);
-  intake.move(-127);
-  chassis.pid_wait(); //pick up balls
-  chassis.pid_drive_set(-5_in, 100, true);
-  chassis.pid_drive_set(25_in, 100, true);
+  intake.move(-127); //turns on the motor to pick up the balls
+  chassis.pid_wait();
+  intake.move(0); //turns off the motor
+  chassis.pid_drive_set(-10_in, 100, true);
+  intake.move(-127); //drop balls
+  chassis.pid_wait();
+  intake.move(0);
   //drop off balls into long goal
-  chassis.pid_drive_set(-5_in, 100, true);
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_drive_set(10_in, 100, true);
+  //chassis.pid_drive_set(-5_in, 100, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
   chassis.pid_drive_set(10_in, 100, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
   chassis.pid_drive_set(40_in, 100, true);
   chassis.pid_turn_set(90_deg, TURN_SPEED);
   chassis.pid_drive_set(15_in, 100, true);
   //drive into goal and pick red balls in the blue goal.
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  intake.move(-127);
+  chassis.pid_wait();
+  intake.move(0);
+  chassis.pid_turn_set(90_deg, TURN_SPEED); //at this point the robot SHOULD be in the blue goal zone or opposite of the starting zone and facing the center goal zone
+
   chassis.pid_drive_set(30_in, 100, true);
-  chassis.pid_turn_set(120_deg, TURN_SPEED);
+  chassis.pid_turn_set(-45_deg, TURN_SPEED); //added
+  //chassis.pid_turn_set(120_deg, TURN_SPEED);//?
   chassis.pid_drive_set(7_in, 100, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
   //drop off balls into lower center goal
   chassis.pid_drive_set(-10_in, 100, true);
-  chassis.pid_turn_set(180_deg, TURN_SPEED);
+  intake.move(-127); //should release the balls?
+  chassis.pid_wait();
+  intake.move(0);
+
+  //goes to pick up a red ball
+  chassis.pid_drive_set(3_in, 100, true); 
+  chassis.pid_turn_set(45_deg, TURN_SPEED);
+  chassis.pid_drive_set(5_in, 100, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_drive_set(3_in, 100, true);
+  intake.move(-127);
+  chassis.pid_wait();
+  intake.move(0);
+
+  //goes back after picking up the ball
+  chassis.pid_drive_set(-3_in, 100, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_drive_set(-5_in, 100, true);
+  chassis.pid_turn_set(-45_deg, TURN_SPEED);
+  chassis.pid_drive_set(-3_in, 100, true);
+
+  //releases the ball into the center goal zone
+  intake.move(-127);
+  chassis.pid_wait();
+  intake.move(0);
+
+
+  //chassis.pid_turn_set(180_deg, TURN_SPEED);
   //pick up red ball
-  chassis.pid_turn_set(180_deg, TURN_SPEED);
-  chassis.pid_drive_set(-10_in, 100, true);
+  //chassis.pid_turn_set(180_deg, TURN_SPEED);
+  //chassis.pid_drive_set(-5_in, 100, true);
   //drop off red ball into lower goal
+  //intake.move(-127);
+  //chassis.pid_wait();
+  //intake.move(0)
+
 }
