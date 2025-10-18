@@ -379,21 +379,27 @@ void measure_offsets() {
 
 void autonomousSKills(){
   
+  chassis.pid_drive_set(-48_in, 100, true);
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
   chassis.pid_drive_set(-12_in, 100, true);
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
-  chassis.pid_drive_set(5_in, 100, true);
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
-  chassis.pid_drive_set(5_in, 100, true);
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
-  chassis.pid_drive_set(5_in, 100, true);
-  intake.move(-127); //turns on the motor to pick up the balls
-  chassis.pid_wait();
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_drive_set(12_in, 100, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);//bot faces the loader
+  tongue.extend();
+  chassis.pid_drive_set(16_in, 100, true);
+  intake.move(127); //turns on the motor to pick up the balls
+  ramp.move(127);
+  pros::delay(7000);
+  ramp.move(0);
   intake.move(0); //turns off the motor
-  chassis.pid_drive_set(-10_in, 100, true);
-  intake.move(-127); //drop balls
-  chassis.pid_wait();
-  intake.move(0);
-  //drop off balls into long goal
+  chassis.pid_drive_set(-40_in, 100, true);
+  intake.move(127); 
+  ramp.move(127);
+  flipper.move(127);//score balls into long goal
+  pros::delay(7000);
+  ramp.move(0);
+  flipper.move(0);
+  intake.move(0);//stop motor
   chassis.pid_drive_set(10_in, 100, true);
   //chassis.pid_drive_set(-5_in, 100, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
