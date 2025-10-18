@@ -11,3 +11,4 @@ inline pros::Motor ramp (7);
 inline pros::Motor flipper (-10);
 // inline pros::Motor intake(1);
 // inline pros::adi::DigitalIn limit_switch('A');
+inline pros::adi::Pneumatics tongue('A',false);
