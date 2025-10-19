@@ -400,6 +400,8 @@ void autonomousSKills(){
   ramp.move(0);
   flipper.move(0);
   intake.move(0);//stop motor
+
+  
   chassis.pid_drive_set(10_in, 100, true);
   //chassis.pid_drive_set(-5_in, 100, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
