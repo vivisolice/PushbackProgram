@@ -399,9 +399,14 @@ void autonomousSKills(){
   pros::delay(7000);
   ramp.move(0);
   flipper.move(0);
-  intake.move(0);//stop motor
+  intake.move(0);//stop motor, at this point the robots back is facing the long goal zone
 
+  chassis.pid_drive_set(12_in, 100, true);
+  chassis.pid_turn_set(135_deg, TURN_SPEED); //adjust so that this will make the bot face the red point ball or whatever color alliance the bot is on
+  chassis.pid_drive_set(12_in, 100, true);
   
+
+
   chassis.pid_drive_set(10_in, 100, true);
   //chassis.pid_drive_set(-5_in, 100, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
