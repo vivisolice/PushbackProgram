@@ -407,6 +407,7 @@ void autonomousSKills(){
   chassis.pid_drive_set(12_in, 100, true); //at this point the bot should be infront of the red point directly linear with the long goal zone to the left of the origin
   intake.move(127);
   ramp.move(127);
+  pros::delay(3500);
   chassis.pid_turn_set(90_deg, TURN_SPEED);
   chassis.pid_drive_set(4_in, 100, true); //change distance to what is needed to reach the red point across from current position
   pros::delay(3500); //change if the time alloted is not enough to pick up the second red point
@@ -423,10 +424,36 @@ void autonomousSKills(){
   ramp.move(0);
   flipper.move(0); //stop motor, at this point the robot back is facing the center goal zone that's aligned with the long goal zone previously scored in
 
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
-
-
-
+  chassis.pid_turn_set(-135_deg, TURN_SPEED); //the angle degree should be set in order to reach the red point in the point cluster closest
+  chassis.pid_drive_set(36_in, 100, true);
+  intake.move(127);
+  ramp.move(127);
+  pros::delay(3500);
+  chassis.pid_turn_set(-45_deg, TURN_SPEED); //the bot should've approached the prior point head on so the degree to get to the next point differs
+  chassis.pid_drive_set(4_in, 100, true);
+  pros::delay(3500);
+  intake.move(0);
+  ramp.move(0);
+  chassis.pid_drive_set(34_in, 100, true);
+  chassis.pid_turn_set(45_deg, TURN_SPEED);
+  tongue.extend();
+  chassis.pid_drive_set(24_in, 100, true);
+  intake.move(127);
+  ramp.move(127);
+  pros::delay(7000); //adjust the time so it only runs for the time needed to get all three red points
+  intake.move(0);
+  ramp.move(0);
+  chassis.pid_drive_set(-24_in, 100, true); //start heading back to the center goal zone
+  chassis.pid_turn_set(135_deg, TURN_SPEED);
+  chassis.pid_drive_set(72_in, 100, true); //adjust the distance to reach the center goal zone
+  chassis.pid_turn_set(-90_deg, TURN_SPEED); //robot back should be facing the goal
+  intake.move(127);
+  ramp.move(127);
+  flipper.move(127);
+  pros::delay(7000);
+  intake.move(0);
+  ramp.move(0);
+  flipper.move(0);
 
   /*
   chassis.pid_drive_set(10_in, 100, true);
