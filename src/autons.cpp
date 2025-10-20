@@ -407,7 +407,7 @@ void autonomousSKills(){
   chassis.pid_drive_set(12_in, DRIVE_SPEED, true); //at this point the bot should be infront of the red point directly linear with the long goal zone to the left of the origin
   intake.move(127);
   ramp.move(127);
-  pros::delay(3500);
+  pros::delay(3500); //shortened the wait time because the bot is just picking up one point
   chassis.pid_turn_set(90_deg, TURN_SPEED);
   chassis.pid_drive_set(4_in, DRIVE_SPEED, true); //change distance to what is needed to reach the red point across from current position
   pros::delay(3500); //change if the time alloted is not enough to pick up the second red point
@@ -418,7 +418,7 @@ void autonomousSKills(){
   chassis.pid_drive_set(-12_in, DRIVE_SPEED, true); //adjust distance to reach the center goal zone, should be aligned with the taller section
   intake.move(127);
   ramp.move(127);
-  flipper.move(127); //?
+  flipper.move(127); //the top gear is used in order to reach the taller goal, althought might need to removed or changed because it hasn't been tested
   pros::delay(7000);
   intake.move(0);
   ramp.move(0);
@@ -453,7 +453,7 @@ void autonomousSKills(){
   pros::delay(7000);
   intake.move(0);
   ramp.move(0);
-  flipper.move(0);
+  flipper.move(0); //end of autonomous, by now the bot shouldve cleared a parking zone, scored once in the long goal towards the left of the starting zone and the higher oriented center goal zone
 
   /*
   chassis.pid_drive_set(10_in, 100, true);
