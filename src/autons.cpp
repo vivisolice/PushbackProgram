@@ -379,20 +379,20 @@ void measure_offsets() {
 
 void autonomousSKills(){
   
-  chassis.pid_drive_set(-48_in, 100, true);
+  chassis.pid_drive_set(-48_in, 110, true);
   chassis.pid_turn_set(90_deg, TURN_SPEED);
-  chassis.pid_drive_set(-12_in, 100, true);
+  chassis.pid_drive_set(-12_in, 110, true);
   chassis.pid_turn_set(90_deg, TURN_SPEED);
-  chassis.pid_drive_set(12_in, 100, true);
+  chassis.pid_drive_set(12_in, 110, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);//bot faces the loader
   tongue.extend();
-  chassis.pid_drive_set(16_in, 100, true);
+  chassis.pid_drive_set(16_in, 110, true);
   intake.move(127); //turns on the motor to pick up the balls
   ramp.move(127);
   pros::delay(7000);
   ramp.move(0);
   intake.move(0); //turns off the motor
-  chassis.pid_drive_set(-40_in, 100, true);
+  chassis.pid_drive_set(-40_in, 110, true);
   tongue.retract();
   intake.move(127); 
   ramp.move(127);
@@ -402,20 +402,20 @@ void autonomousSKills(){
   flipper.move(0);
   intake.move(0);//stop motor, at this point the robots back is facing the long goal zone
 
-  chassis.pid_drive_set(12_in, 100, true);
+  chassis.pid_drive_set(12_in, 110, true);
   chassis.pid_turn_set(-135_deg, TURN_SPEED); //adjust so that this will make the bot face the red point ball or whatever color alliance the bot is on
-  chassis.pid_drive_set(12_in, 100, true); //at this point the bot should be infront of the red point directly linear with the long goal zone to the left of the origin
+  chassis.pid_drive_set(12_in, 110, true); //at this point the bot should be infront of the red point directly linear with the long goal zone to the left of the origin
   intake.move(127);
   ramp.move(127);
   pros::delay(3500);
   chassis.pid_turn_set(90_deg, TURN_SPEED);
-  chassis.pid_drive_set(4_in, 100, true); //change distance to what is needed to reach the red point across from current position
+  chassis.pid_drive_set(4_in, 110, true); //change distance to what is needed to reach the red point across from current position
   pros::delay(3500); //change if the time alloted is not enough to pick up the second red point
   intake.move(0);
   ramp.move(0);
-  chassis.pid_drive_set(-2_in, 100, true); //center the robot to make drop off easier
+  chassis.pid_drive_set(-2_in, 110, true); //center the robot to make drop off easier
   chassis.pid_turn_set(90_deg, TURN_SPEED);
-  chassis.pid_drive_set(-12_in, 100, true); //adjust distance to reach the center goal zone, should be aligned with the taller section
+  chassis.pid_drive_set(-12_in, 110, true); //adjust distance to reach the center goal zone, should be aligned with the taller section
   intake.move(127);
   ramp.move(127);
   flipper.move(127); //?
@@ -425,27 +425,27 @@ void autonomousSKills(){
   flipper.move(0); //stop motor, at this point the robot back is facing the center goal zone that's aligned with the long goal zone previously scored in
 
   chassis.pid_turn_set(-135_deg, TURN_SPEED); //the angle degree should be set in order to reach the red point in the point cluster closest
-  chassis.pid_drive_set(36_in, 100, true);
+  chassis.pid_drive_set(36_in, 110, true);
   intake.move(127);
   ramp.move(127);
   pros::delay(3500);
   chassis.pid_turn_set(-45_deg, TURN_SPEED); //the bot should've approached the prior point head on so the degree to get to the next point differs
-  chassis.pid_drive_set(4_in, 100, true);
+  chassis.pid_drive_set(4_in, 110, true);
   pros::delay(3500);
   intake.move(0);
   ramp.move(0);
-  chassis.pid_drive_set(34_in, 100, true);
+  chassis.pid_drive_set(34_in, 110, true);
   chassis.pid_turn_set(45_deg, TURN_SPEED);
   tongue.extend();
-  chassis.pid_drive_set(24_in, 100, true);
+  chassis.pid_drive_set(24_in, 110, true);
   intake.move(127);
   ramp.move(127);
   pros::delay(7000); //adjust the time so it only runs for the time needed to get all three red points
   intake.move(0);
   ramp.move(0);
-  chassis.pid_drive_set(-24_in, 100, true); //start heading back to the center goal zone
+  chassis.pid_drive_set(-24_in, 110, true); //start heading back to the center goal zone
   chassis.pid_turn_set(135_deg, TURN_SPEED);
-  chassis.pid_drive_set(72_in, 100, true); //adjust the distance to reach the center goal zone
+  chassis.pid_drive_set(72_in, 110, true); //adjust the distance to reach the center goal zone
   chassis.pid_turn_set(-90_deg, TURN_SPEED); //robot back should be facing the goal
   intake.move(127);
   ramp.move(127);
