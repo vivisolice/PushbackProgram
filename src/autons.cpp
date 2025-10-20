@@ -393,6 +393,7 @@ void autonomousSKills(){
   ramp.move(0);
   intake.move(0); //turns off the motor
   chassis.pid_drive_set(-40_in, 100, true);
+  tongue.retract();
   intake.move(127); 
   ramp.move(127);
   flipper.move(127);//score balls into long goal
@@ -402,11 +403,32 @@ void autonomousSKills(){
   intake.move(0);//stop motor, at this point the robots back is facing the long goal zone
 
   chassis.pid_drive_set(12_in, 100, true);
-  chassis.pid_turn_set(135_deg, TURN_SPEED); //adjust so that this will make the bot face the red point ball or whatever color alliance the bot is on
-  chassis.pid_drive_set(12_in, 100, true);
-  
+  chassis.pid_turn_set(-135_deg, TURN_SPEED); //adjust so that this will make the bot face the red point ball or whatever color alliance the bot is on
+  chassis.pid_drive_set(12_in, 100, true); //at this point the bot should be infront of the red point directly linear with the long goal zone to the left of the origin
+  intake.move(127);
+  ramp.move(127);
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_drive_set(4_in, 100, true); //change distance to what is needed to reach the red point across from current position
+  pros::delay(3500); //change if the time alloted is not enough to pick up the second red point
+  intake.move(0);
+  ramp.move(0);
+  chassis.pid_drive_set(-2_in, 100, true); //center the robot to make drop off easier
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_drive_set(-12_in, 100, true); //adjust distance to reach the center goal zone, should be aligned with the taller section
+  intake.move(127);
+  ramp.move(127);
+  flipper.move(127); //?
+  pros::delay(7000);
+  intake.move(0);
+  ramp.move(0);
+  flipper.move(0); //stop motor, at this point the robot back is facing the center goal zone that's aligned with the long goal zone previously scored in
+
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
 
 
+
+
+  /*
   chassis.pid_drive_set(10_in, 100, true);
   //chassis.pid_drive_set(-5_in, 100, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
@@ -463,5 +485,5 @@ void autonomousSKills(){
   //intake.move(-127);
   //chassis.pid_wait();
   //intake.move(0)
-
+  */
 }
