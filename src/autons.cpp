@@ -514,3 +514,44 @@ void autonomousSKills(){
   //intake.move(0)
   */
 }
+
+void autonomousWinPoint(){
+
+  chassis.pid_drive_set(30_in, DRIVE_SPEED, true);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  tongue.extend();
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+  intake.move(127);
+  ramp.move(127);
+  pros::delay(4000);
+  intake.move(0);
+  ramp.move(0);
+  chassis.pid_drive_set(-30_in, DRIVE_SPEED, true);
+  intake.move(127);
+  ramp.move(127);
+  flipper.move(127);
+  pros::delay(8000);
+  intake.move(0);
+  ramp.move(0);
+  flipper.move(0);
+  chassis.pid_drive_set(15_in, DRIVE_SPEED, true);
+  chassis.pid_turn_set(135_deg, TURN_SPEED);
+  chassis.pid_drive_set(34_in, DRIVE_SPEED, true);
+  intake.move(127);
+  ramp.move(127);
+  pros::delay(1000);
+  intake.move(0);
+  ramp.move(0);
+  chassis.pid_drive_set(20_in, DRIVE_SPEED, true);
+  intake.move(-127); //make balls leave from the front into the lower goal
+  ramp.move(-127);
+  pros::delay(1500);
+  intake.move(0);
+  ramp.move(0);
+  //finish
+
+}
