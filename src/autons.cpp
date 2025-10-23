@@ -379,14 +379,14 @@ void measure_offsets() {
 
 void autonomousSkills(){
   
-  chassis.pid_drive_set(-48_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-50_in, DRIVE_SPEED, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
   chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
-  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(6_in, DRIVE_SPEED, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);//bot faces the loader
   tongue.extend();
-  chassis.pid_drive_set(16_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(10_in, DRIVE_SPEED, true);
   intake.move(127); //turns on the motor to pick up the balls
   ramp.move(127);
   pros::delay(7000);
@@ -403,21 +403,21 @@ void autonomousSkills(){
   intake.move(0);//stop motor, at this point the robots back is facing the long goal zone
 
   chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
   chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
-  chassis.pid_drive_set(40_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(104_in, DRIVE_SPEED, true);
   chassis.pid_turn_set(90_deg, TURN_SPEED);
   intake.move(127);
   ramp.move(127);
-  chassis.pid_drive_set(35_in, DRIVE_SPEED, true); //picks up the red balls as it goes through the blue parking zone, may need to adjust and pause at certain points depending on if the balls fall out from the back.
+  chassis.pid_drive_set(72_in, DRIVE_SPEED, true); //picks up the red balls as it goes through the blue parking zone, may need to adjust and pause at certain points depending on if the balls fall out from the back.
   intake.move(0);
   ramp.move(0);
   chassis.pid_turn_set(90_deg, TURN_SPEED);
-  chassis.pid_drive_set(43_in, DRIVE_SPEED, true);
-  chassis.pid_turn_set(-45_deg, TURN_SPEED); //line up with red ball near lower goal entrance
+  chassis.pid_drive_set(108_in, DRIVE_SPEED, true);
+  chassis.pid_turn_set(135_deg, TURN_SPEED); //line up with red ball near lower goal entrance
   tounge.extend();
-  chassis.pid_drive_set(6_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(20_in, DRIVE_SPEED, true);
   intake.move(127);
   ramp.move(127);
   pros::delay(1500);
