@@ -15,7 +15,7 @@ const int SWING_SPEED = 110;
 ///
 void default_constants() {
   // P, I, D, and Start I
-  chassis.pid_drive_constants_set(20.0, 0.0, 100.0);         // Fwd/rev constants, used for odom and non odom motions
+  chassis.pid_drive_constants_set(10.0, 0.0, 100.0);         // Fwd/rev constants, used for odom and non odom motions
   chassis.pid_heading_constants_set(11.0, 0.0, 20.0);        // Holds the robot straight while going forward without odom
   chassis.pid_turn_constants_set(3.0, 0.05, 20.0, 15.0);     // Turn in place constants
   chassis.pid_swing_constants_set(6.0, 0.0, 65.0);           // Swing constants
@@ -379,89 +379,133 @@ void measure_offsets() {
 
 void autonomousSKills(){
 
-  chassis.pid_drive_set(-15_in, DRIVE_SPEED, true);
+  //chassis.drive_imu_reset();
+
+  chassis.pid_drive_set(-12, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+
+  chassis.pid_turn_set(-90, TURN_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(5, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+
+  chassis.pid_turn_set(-90, TURN_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_drive_set(6_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(6, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);//bot faces the loader
+
+  chassis.pid_turn_set(-90, TURN_SPEED);//bot faces the loader
   chassis.pid_wait();
+
   tongue.extend();
-  chassis.pid_drive_set(10_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(10, DRIVE_SPEED, true);
   chassis.pid_wait();
+
   intake.move(127); //turns on the motor to pick up the balls
   ramp.move(127);
+
   pros::delay(7000);
+
   ramp.move(0);
   intake.move(0); //turns off the motor
-  chassis.pid_drive_set(-40_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(-30, DRIVE_SPEED, true);
   chassis.pid_wait();
+
   tongue.retract();
+
   intake.move(127); 
   ramp.move(127);
   flipper.move(127);//score balls into long goal
+
   pros::delay(7000);
+
   ramp.move(0);
   flipper.move(0);
   intake.move(0);//stop motor, at this point the robots back is facing the long goal zone
 
-  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(12, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+
+  chassis.pid_turn_set(-90, TURN_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(12, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+
+  chassis.pid_turn_set(-90, TURN_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_drive_set(104_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(104, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+
+  chassis.pid_turn_set(90, TURN_SPEED, true);
   chassis.pid_wait();
+
   intake.move(127);
   ramp.move(127);
-  chassis.pid_drive_set(72_in, DRIVE_SPEED, true); //picks up the red balls as it goes through the blue parking zone, may need to adjust and pause at certain points depending on if the balls fall out from the back.
+
+  chassis.pid_drive_set(72, DRIVE_SPEED, true); //picks up the red balls as it goes through the blue parking zone, may need to adjust and pause at certain points depending on if the balls fall out from the back.
   chassis.pid_wait();
+
   intake.move(0);
   ramp.move(0);
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+
+  chassis.pid_turn_set(90, TURN_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_drive_set(108_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(108, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(135_deg, TURN_SPEED); //line up with red ball near lower goal entrance
+
+  chassis.pid_turn_set(135, TURN_SPEED); //line up with red ball near lower goal entrance
   chassis.pid_wait();
+
   tongue.extend();
-  chassis.pid_drive_set(20_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(20, DRIVE_SPEED, true);
   chassis.pid_wait();
+
   intake.move(127);
   ramp.move(127);
+
   pros::delay(1500);
+
   intake.move(0);
   ramp.move(0);
-  chassis.pid_drive_set(-6_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(-6, DRIVE_SPEED, true);
   chassis.pid_wait();
+
   tongue.retract();
+
   //chassis.pid_turn_set(180_deg, TURN_SPEED); //align with center goal with robot front facing it
-  chassis.pid_drive_set(20_in, DRIVE_SPEED, true); //reach lower center goal
+  chassis.pid_drive_set(20, DRIVE_SPEED, true); //reach lower center goal
   chassis.pid_wait();
+
   intake.move(-127);
   ramp.move(-127); //score all 7 red balls into lower center goal
+
   pros::delay(8000);
+
   intake.move(0);
   ramp.move(0);
-  chassis.pid_drive_set(-10_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(-10, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(-135_deg, TURN_SPEED); //45 degrees + 90 degrees
+
+  chassis.pid_turn_set(-135, TURN_SPEED); //45 degrees + 90 degrees
   chassis.pid_wait();
-  chassis.pid_drive_set(50_in, DRIVE_SPEED, true);
+
+  chassis.pid_drive_set(50, DRIVE_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+
+  chassis.pid_turn_set(90, TURN_SPEED, true);
   chassis.pid_wait();
-  chassis.pid_drive_set(20_in, DRIVE_SPEED, true); //enter the red parking zone to park robot
+
+  chassis.pid_drive_set(20, DRIVE_SPEED, true); //enter the red parking zone to park robot
   chassis.pid_wait();
   //end of autonomous, no use of flipper because I don't know what that does :), though might be useful for more efficiency to go for higher center goal than lower one.
   //Auto ends with a long goal control zone filled, lower center goal control zone, cleared blue and red parking zone, emptied tube, and robot parked in red zone.
