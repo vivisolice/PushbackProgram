@@ -260,11 +260,11 @@ void opcontrol() {
     // . . .
     // Put more user control code here!
     // . . .
-    if (master.get_digital(DIGITAL_R1)){
+    if (master.get_digital(DIGITAL_R2)){
       intake.move(-127);
       ramp.move(-127);
     }
-    else if (master.get_digital(DIGITAL_R2)){
+    else if (master.get_digital(DIGITAL_R1)){
       intake.move(127);
       ramp.move(127); //ramp refers to the two rollers in the middle of the bot
     }
@@ -274,10 +274,10 @@ void opcontrol() {
     }
 
 
-    if (master.get_digital(DIGITAL_L2)){
+    if (master.get_digital(DIGITAL_L1)){
       flipper.move(127); //flipper refers to the top roller on the bot
     }
-    else if (master.get_digital(DIGITAL_L1)){
+    else if (master.get_digital(DIGITAL_L2)){
     flipper.move(-127);
     }
     else{
