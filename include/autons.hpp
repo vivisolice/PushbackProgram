@@ -19,3 +19,4 @@ void measure_offsets();
 void autonomousSKills();
 void autonomousWinPoint();
 void autonomousWinPoint2();
+void autonomousWinPoint3();

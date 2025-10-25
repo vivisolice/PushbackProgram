@@ -76,6 +76,7 @@ void initialize() {
         {"Skills", autonomousSKills},
         {"Win Point", autonomousWinPoint}, //right side
         {"Win Point 2", autonomousWinPoint2}, //left side
+        {"Win Point 3", autonomousWinPoint3}, //new version of right side
   });
 
   // Initialize chassis and auton selector
@@ -305,5 +306,7 @@ void opcontrol() {
 }
 
 void autonomousWinPoint();
-//void autonomousSKills();
+void autonomousWinPoint2();
+void autonomousWinPoint3();
+void autonomousSKills();
 
