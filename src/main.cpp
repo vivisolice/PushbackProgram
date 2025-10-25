@@ -304,5 +304,6 @@ void opcontrol() {
 
 }
 
-void autonomousSKills();
+void autonomousWinPoint();
+//void autonomousSKills();
 

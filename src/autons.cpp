@@ -714,74 +714,84 @@ void autonomousSKills(){
 
 void autonomousWinPoint(){
 
-  chassis.pid_drive_set(30_in, DRIVE_SPEED, true);
+  chassis.drive_imu_reset();
+
+  chassis.pid_drive_set(20, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_turn_set(-90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(10_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(17, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
   tongue.extend();
 
-  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(30, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);
   ramp.move(127);
 
-  pros::delay(4000);
+  pros::delay(3000);
 
   intake.move(0);
   ramp.move(0);
+  tongue.retract();
 
-  chassis.pid_drive_set(-30_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-25, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);
   ramp.move(127);
   flipper.move(127);
 
-  pros::delay(8000);
+  pros::delay(4000);
 
   intake.move(0);
   ramp.move(0);
   flipper.move(0);
 
-  chassis.pid_drive_set(15_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(135_deg, TURN_SPEED);
-  chassis.pid_wait();
+  chassis.drive_imu_reset();
 
-  chassis.pid_drive_set(34_in, DRIVE_SPEED, true);
+  chassis.pid_turn_set(135, TURN_SPEED);
   chassis.pid_wait();
 
   intake.move(127);
   ramp.move(127);
 
-  pros::delay(1000);
-
-  intake.move(0);
-  ramp.move(0);
-
-  chassis.pid_drive_set(20_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(45, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  intake.move(-127); //make balls leave from the front into the lower goal
+  intake.move(-127);
   ramp.move(-127);
 
   pros::delay(1500);
+
+
+  //chassis.pid_drive_set(25, DRIVE_SPEED, true);
+  //chassis.pid_wait();
+
+  //intake.move(-127); //make balls leave from the front into the lower goal
+  //ramp.move(-127);
+
+  //pros::delay(1500);
 
   intake.move(0);
   ramp.move(0);
@@ -792,71 +802,83 @@ void autonomousWinPoint(){
 
 void autonomousWinPoint2(){
 
-  chassis.pid_drive_set(30_in, DRIVE_SPEED, true);
+  chassis.drive_imu_reset();
+
+  chassis.pid_drive_set(20, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(10_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(17, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
   chassis.pid_wait();
 
   tongue.extend();
 
-  chassis.pid_drive_set(12_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(30, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);
   ramp.move(127);
 
-  pros::delay(4000);
+  pros::delay(3000);
 
   intake.move(0);
   ramp.move(0);
 
-  chassis.pid_drive_set(-30_in, DRIVE_SPEED, true);
+  tongue.retract();
+
+  chassis.pid_drive_set(-25, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);
   ramp.move(127);
   flipper.move(127);
 
-  pros::delay(8000);
+  pros::delay(4000);
 
   intake.move(0);
   ramp.move(0);
   flipper.move(0);
 
-  chassis.pid_drive_set(15_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-135_deg, TURN_SPEED);
-  chassis.pid_wait();
+  chassis.drive_imu_reset();
 
-  chassis.pid_drive_set(34_in, DRIVE_SPEED, true);
+  chassis.pid_turn_set(-135, TURN_SPEED);
   chassis.pid_wait();
-
+  
   intake.move(127);
   ramp.move(127);
+
+  chassis.pid_drive_set(25, DRIVE_SPEED, true);
+  chassis.pid_wait();
 
   pros::delay(1000);
 
   intake.move(0);
   ramp.move(0);
 
-  chassis.pid_turn_set(180_deg, TURN_SPEED);
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(180, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(-20_in, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-20, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127); //make balls leave from the back into the higher center goal
