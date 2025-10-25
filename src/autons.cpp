@@ -593,14 +593,31 @@ void autonomousWinPoint(){
 
   intake.move(127);
   ramp.move(127);
-
+  /*
+  chassis.drive_imu_reset();
+  chassis.pid_turn_set(25, TURN_SPEED);
+  chassis.drive_imu_reset();
+  chassis.pid_turn_set(-50, TURN_SPEED);
+  chassis.drive_imu_reset();
+  chassis.pid_turn_set(50, TURN_SPEED);
+  chassis.drive_imu_reset();
+  chassis.pid_turn_set(-50, TURN_SPEED);
+  chassis.drive_imu_reset();
+  chassis.pid_turn_set(50, TURN_SPEED);
+  chassis.drive_imu_reset();
+  chassis.pid_turn_set(-50, TURN_SPEED);
+  chassis.drive_imu_reset();
+  chassis.pid_turn_set(50, TURN_SPEED);
+  chassis.drive_imu_reset();
+  chassis.pid_turn_set(-50, TURN_SPEED);
+*/
   pros::delay(3000);
 
   intake.move(0);
   ramp.move(0);
   tongue.retract();
 
-  chassis.pid_drive_set(-28, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-29, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);
@@ -680,7 +697,7 @@ void autonomousWinPoint2(){
 
   tongue.retract();
 
-  chassis.pid_drive_set(-25, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-29, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);
