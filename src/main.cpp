@@ -286,10 +286,10 @@ void opcontrol() {
     }
 
 
-    if (master.get_digital(DIGITAL_Y)){
+    if (master.get_digital(DIGITAL_X)){
       flipper.move(127); //flipper refers to the top roller on the bot
     }
-    else if (master.get_digital(DIGITAL_X)){
+    else if (master.get_digital(DIGITAL_Y)){
     flipper.move(-127);
     }
     else{
