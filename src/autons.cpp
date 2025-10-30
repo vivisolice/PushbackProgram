@@ -384,7 +384,7 @@ void autonomousSKills(){
   chassis.pid_drive_set(37, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
   tongue.extend();
@@ -395,32 +395,11 @@ void autonomousSKills(){
   chassis.pid_drive_set(35, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(-5, 130, false);
-  chassis.pid_wait();
-  chassis.pid_drive_set(10, 130, false);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-5, 130, false);
-  chassis.pid_wait();
-  chassis.pid_drive_set(10, 130, false);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-5, 130, false);
-  chassis.pid_wait();
-  chassis.pid_drive_set(10, 130, false);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-5, 130, false);
-  chassis.pid_wait();
-  chassis.pid_drive_set(10, 130, false);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-5, 130, false);
-  chassis.pid_wait();
-  chassis.pid_drive_set(10, 130, false);
-  chassis.pid_wait();
+  intake.move(127);
+  ramp.move(127);
   
-  pros::delay(800);
+  pros::delay(6000);
+
   ramp.move(0);
   intake.move(0); 
 
