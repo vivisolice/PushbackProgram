@@ -373,9 +373,190 @@ void measure_offsets() {
   if (chassis.odom_tracker_front != nullptr) chassis.odom_tracker_front->distance_to_center_set(f_offset);
 }
 
+
+// drive amount less than 12 equals false, over 12 equals true
 // . . .
 // Make your own autonomous functions here!
 // . . . .
+
+void newSkillsAuton(){
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_drive_set(37, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(35, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //begin to grab points
+
+  chassis.pid_drive_set(-28, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //drop off points into the long goal
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(17, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(70, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(17, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(17, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //pick up balls, then push out the three blue balls from the back
+
+  chassos.pid_drive_set(-17, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(50, DRIVE_SPEED, true); //96 if going to the other tube
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(36, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(135, TURN_SPEED);
+  chassis.pid_wait();
+
+  //drop off balls into goal, THIS IS A LOWER CENTER GOAL ZONE
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(45, TURN_SPEED);
+  chassis.pid_wait();
+  
+  chassis.pid_drive_set(36, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(46, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(17, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //pick up balls(3 if possible)
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(180, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(17, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-45, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(34, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //grab red ball that SHOULD be in front of bot
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-45, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(7, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(135, TURN_SPEED); //angle value needs to be adjusted
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(10, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(135, TURN_SPEED);
+  chassis.pid_wait();
+
+  //atp bot back should face center goal, put balls into goal
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-45, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(24, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(76, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(42, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //PARK, end of auton
+
+}
+
+void newAWP(){
+  chassis.drive_imu_reset();
+}
 
 void autonomousSKills(){
 
