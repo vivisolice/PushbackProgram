@@ -307,6 +307,8 @@ void opcontrol() {
 
 }
 
+void newSkillsAuton();
+void newAWP();
 void autonomousWinPoint();
 void autonomousWinPoint2();
 void autonomousWinPoint3();
