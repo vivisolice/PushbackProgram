@@ -380,7 +380,7 @@ void measure_offsets() {
 // . . . .
 
 void newSkillsAuton(){
-
+  //ALL DRIVE VALUES NEED TO BE ADJUSTED
   chassis.drive_imu_reset();
 
   chassis.pid_drive_set(37, DRIVE_SPEED, true);
@@ -432,6 +432,7 @@ void newSkillsAuton(){
   chassis.pid_wait();
 
   //pick up balls, then push out the three blue balls from the back
+  //may need to turn the other way when pushing balls out so they dont get in the way of the path
 
   chassos.pid_drive_set(-17, DRIVE_SPEED, true);
   chassis.pid_wait();
