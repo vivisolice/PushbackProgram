@@ -556,6 +556,7 @@ void newSkillsAuton(){
 }
 
 void newAWP(){
+  //the robot starts at an angle, the back on the very corner of the red goal zone
   chassis.drive_imu_reset();
 }
 
