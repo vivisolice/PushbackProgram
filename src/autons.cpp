@@ -558,6 +558,67 @@ void newSkillsAuton(){
 void newAWP(){
   //the robot starts at an angle, the back on the very corner of the red goal zone
   chassis.drive_imu_reset();
+
+  //turn on the motors so that way the balls are picked up as they are drove through
+  chassis.pid_drive_set(40, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //turn off the motors
+  
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-20, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //release points into center goal zone
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-45, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(36, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //pick up red ball
+
+  chassis.pid_drive_set(-12, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassos.pid_wait();
+
+  chassis.pid_drive_set(48, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(6, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(90, TURN_SPEED)
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(10, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  //pick up balls from loader
+
+  chassis.pid_drive_set(-30, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //unload points
+  //end of awp
+
+
 }
 
 void autonomousSKills(){
