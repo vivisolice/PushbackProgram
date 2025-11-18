@@ -434,7 +434,7 @@ void newSkillsAuton(){
   //pick up balls, then push out the three blue balls from the back
   //may need to turn the other way when pushing balls out so they dont get in the way of the path
 
-  chassos.pid_drive_set(-17, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-17, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
@@ -555,43 +555,60 @@ void newSkillsAuton(){
 
 }
 
-void newAWP(){
+void newrightAWP(){
   //the robot starts at an angle, the back on the very corner of the red goal zone
   chassis.drive_imu_reset();
 
   //turn on the motors so that way the balls are picked up as they are drove through
-  chassis.pid_drive_set(40, DRIVE_SPEED, true);
+  chassis.pid_drive_set(30, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  //turn off the motors
-  
   chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(-20, DRIVE_SPEED, true);
+  chassis.pid_drive_set(5, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  //release points into center goal zone
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_wait();
+  
+  chassis.pid_drive_set(5, DRIVE_SPEED, false);
+  chassis.pid_wait();
 
   chassis.drive_imu_reset();
 
   chassis.pid_turn_set(-45, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(36, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  //pick up red ball
+  //turn on motors to drop off balls
 
-  chassis.pid_drive_set(-12, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-15, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+  
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(20, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //turn on motors and pick up ball/balls
+
+  chassis.pid_drive_set(-15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassos.pid_wait();
+  chassis.pid_turn_set(120, TURN_SPEED);
+  chassis.pid_wait();
 
-  chassis.pid_drive_set(48, DRIVE_SPEED, true);
+  chassis.pid_drive_set(35, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
@@ -599,25 +616,25 @@ void newAWP(){
   chassis.pid_turn_set(-90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(6, DRIVE_SPEED, false);
+  chassis.pid_drive_set(10, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(90, TURN_SPEED)
+  chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(10, DRIVE_SPEED, false);
+//turn on motors
+
+  chassis.pid_drive_set(20, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  //pick up balls from loader
+  //delay to pick up balls from tube
 
-  chassis.pid_drive_set(-30, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-28, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  //unload points
-  //end of awp
-
+  //drop off balls into long goal, finish
 
 }
 
@@ -715,7 +732,7 @@ void autonomousSKills(){
   ramp.move(0);
 
   chassis.pid_drive_set(-20, DRIVE_SPEED, true);
-  chassis.wait();
+  chassis.pid_wait();
 
   chassis.drive_imu_reset();
 

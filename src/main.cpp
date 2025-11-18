@@ -8,8 +8,8 @@
 // Chassis constructor
 ez::Drive chassis(
     // These are your drive motors, the first motor is used for sensing!
-    {1, -2, -3},     // Left Chassis Ports (negative port will reverse it!)
-    {4, 5, -6},  // Right Chassis Ports (negative port will reverse it!) 
+    {-1, -2, 3},     // Left Chassis Ports (negative port will reverse it!)
+    {-4, 5, 6},  // Right Chassis Ports (negative port will reverse it!) 
 
 
     8,      // IMU Port
@@ -74,7 +74,7 @@ void initialize() {
       // {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
       // {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
         {"New Updated Skills Route", newSkillsAuton},
-        {"New Updated AWP Route", newAWP},
+        {"New Updated Right AWP Route", newrightAWP},
         {"Skills", autonomousSKills},
         {"Win Point", autonomousWinPoint}, //right side
         {"Win Point 2", autonomousWinPoint2}, //left side
@@ -308,7 +308,7 @@ void opcontrol() {
 }
 
 void newSkillsAuton();
-void newAWP();
+void newrightAWP();
 void autonomousWinPoint();
 void autonomousWinPoint2();
 void autonomousWinPoint3();
