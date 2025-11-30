@@ -434,7 +434,7 @@ void newSkillsAuton(){
   //pick up balls, then push out the three blue balls from the back
   //may need to turn the other way when pushing balls out so they dont get in the way of the path
 
-  chassos.pid_drive_set(-17, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-17, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
@@ -589,7 +589,7 @@ void newAWP(){
   chassis.drive_imu_reset();
 
   chassis.pid_turn_set(90, TURN_SPEED);
-  chassos.pid_wait();
+  chassis.pid_wait();
 
   chassis.pid_drive_set(48, DRIVE_SPEED, true);
   chassis.pid_wait();
@@ -604,7 +604,7 @@ void newAWP(){
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(90, TURN_SPEED)
+  chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
   chassis.pid_drive_set(10, DRIVE_SPEED, false);
@@ -715,7 +715,7 @@ void autonomousSKills(){
   ramp.move(0);
 
   chassis.pid_drive_set(-20, DRIVE_SPEED, true);
-  chassis.wait();
+  chassis.pid_wait();
 
   chassis.drive_imu_reset();
 
