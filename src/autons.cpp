@@ -443,7 +443,7 @@ void newSkillsAuton(){
   chassis.pid_drive_set(-28, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  intake.move(127);  //score all balls into left long goal, no control zone points though
+  intake.move(127);  //score all balls into left long goal, no control zone points though.
   ramp.move(127);
   flipper.move(127);
   pros::delay(6000);
