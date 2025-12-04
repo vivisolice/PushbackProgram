@@ -383,28 +383,44 @@ void newSkillsAuton(){
   //ALL DRIVE VALUES NEED TO BE ADJUSTED
   chassis.drive_imu_reset();
 
-  chassis.pid_drive_set(37, DRIVE_SPEED, true);
+  chassis.pid_drive_set(30, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
+
+  tongue.extend();
 
   chassis.pid_drive_set(35, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  //begin to grab points
+  intake.move(127);
+  ramp.move(127);
+  pros::delay(6500);
+  intake.move(0);
+  ramp.move(0);
 
   chassis.pid_drive_set(-28, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  //drop off points into the long goal
+  intake.move(127);
+  ramp.move(127);
+  flipper.move(127);
+  pros::delay(6500);
+  intake.move(0);
+  ramp.move(0);
+
+  tongue.retract();
 
   chassis.drive_imu_reset();
+
+  chassis.pid_drive_set(8, DRIVE_SPEED, false);
+  chassis.pid_wait();
 
   chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(17, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
@@ -420,7 +436,7 @@ void newSkillsAuton(){
   chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(17, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
@@ -428,19 +444,33 @@ void newSkillsAuton(){
   chassis.pid_turn_set(-90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(17, DRIVE_SPEED, true);
+  tongue.extend();
+
+  chassis.pid_drive_set(25, DRIVE_SPEED, true);
   chassis.pid_wait();
+
+  intake.move(127);
+  ramp.move(127);
+  pros::delay(6000);
+  intake.move(0);
+  ramp.move(0);
 
   //pick up balls, then push out the three blue balls from the back
   //may need to turn the other way when pushing balls out so they dont get in the way of the path
 
-  chassis.pid_drive_set(-17, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-20, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
 
   chassis.pid_turn_set(-90, TURN_SPEED);
   chassis.pid_wait();
+
+  intake.move(127);
+  ramp.move(127);
+  pros::delay(2500);
+  intake.move(0);
+  ramp.move(0);
 
   chassis.pid_drive_set(50, DRIVE_SPEED, true); //96 if going to the other tube
   chassis.pid_wait();
