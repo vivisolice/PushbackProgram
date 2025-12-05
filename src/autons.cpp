@@ -627,7 +627,7 @@ void newrightAWP(){
   intake.move(127);
   ramp.move(127);
 
-  chassis.pid_drive_set(20, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.pid_turn_set(90, TURN_SPEED);
@@ -713,6 +713,102 @@ void newrightAWP(){
 
   //finish, end of 15 second autonomous period. No longer getting 8th ball, too complicated and not enough time
 
+}
+
+void newleftAWP(){
+
+  chassis.drive_imu_reset();
+
+  intake.move(127);
+  ramp.move(127);
+
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(6, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+  
+  chassis.pid_drive_set(6, DRIVE_SPEED, false);
+  chassis.pid_wait();    //get the 3 balls in the middle area
+
+  pros::delay(500);
+
+  intake.move(0);
+  ramp.move(0);
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-45, TURN_SPEED);   //align back of robot with high center goal
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-15, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  intake.move(127);
+  ramp.move(127);
+  flipper.move(-127);
+  pros::delay(2500);
+  intake.move(0);
+  ramp.move(0); 
+  flipper.move(0);    //score 4 balls into lower center goal
+
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+  
+  chassis.pid_turn_set(-45, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(25, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(25, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);  //align with left tube
+  chassis.pid_wait();
+
+  tongue.extend();
+
+  chassis.pid_drive_set(30, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  intake.move(127);
+  ramp.move(127);
+  pros::delay(6000);
+  intake.move(0);
+  ramp.move(0);  //get all 6 balls from within the left tube
+
+  chassis.pid_drive_set(-28, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  intake.move(127);
+  ramp.move(127);
+  flipper.move(127);
+  pros::delay(6000);
+  intake.move(0);
+  ramp.move(0);
+  flipper.move(0);  //score into long goal
+
+  tongue.retract();
+
+  //finish, end of 15 second autonomous period.
 }
 
 void autonomousSKills(){

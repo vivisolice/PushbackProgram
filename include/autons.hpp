@@ -18,6 +18,7 @@ void odom_boomerang_injected_pure_pursuit_example();
 void measure_offsets();
 void newSkillsAuton();
 void newrightAWP();
+void newleftAWP();
 void autonomousSKills();
 void autonomousWinPoint();
 void autonomousWinPoint2();

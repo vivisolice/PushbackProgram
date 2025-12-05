@@ -75,6 +75,7 @@ void initialize() {
       // {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
         {"New Updated Skills Route", newSkillsAuton},
         {"New Updated Right AWP Route", newrightAWP},
+        {"New Updated Left AWP Route", newleftAWP},
         {"Skills", autonomousSKills},
         {"Win Point", autonomousWinPoint}, //right side
         {"Win Point 2", autonomousWinPoint2}, //left side
@@ -302,13 +303,21 @@ void opcontrol() {
     if (master.get_digital_new_press(DIGITAL_A)){
       tongue.toggle();
     }
+
+    if (master.get_digital_new_press(DIGITAL_B)){
+      wing.toggle();
+    }
+
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
+
+    
   }
 
 }
 
 void newSkillsAuton();
 void newrightAWP();
+void newleftAWP();
 void autonomousWinPoint();
 void autonomousWinPoint2();
 void autonomousWinPoint3();
