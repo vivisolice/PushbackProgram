@@ -383,61 +383,64 @@ void newSkillsAuton(){
   //ALL DRIVE VALUES NEED TO BE ADJUSTED
   chassis.drive_imu_reset();
 
-  chassis.pid_drive_set(30, DRIVE_SPEED, true);
+  chassis.pid_drive_set(28, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
   tongue.extend();
+  pros::delay(500);
 
-  chassis.pid_drive_set(35, DRIVE_SPEED, true);
+  chassis.pid_drive_set(10, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);    //take out all balls from right tube
-  ramp.move(127);
-  pros::delay(6000);
-  intake.move(0);
+  ramp.move(63);
+  pros::delay(3000);
+  chassis.pid_drive_set(-1, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  chassis.pid_drive_set(1, DRIVE_SPEED, true);
+  pros::delay(3000);
   ramp.move(0);
 
   chassis.pid_drive_set(-28, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127);    //score all 3 balls into right long goal
+  chassis.pid_wait();   //score all 3 balls into right long goal
   ramp.move(127);
   flipper.move(127);
-  pros::delay(6000);
+  pros::delay(9000);
   intake.move(0);
   ramp.move(0);
   flipper.move(0);
 
   tongue.retract();
-
-  chassis.drive_imu_reset();
+  chassis.pid_drive_set(10, DRIVE_SPEED, true);
 
   chassis.pid_drive_set(17, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(180, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(87, DRIVE_SPEED, true);  //go to other side for next tube to empty
   chassis.pid_wait();
 
   chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(70, DRIVE_SPEED, true);  //go to other side for next tube to empty
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-90, TURN_SPEED);
-  chassis.pid_wait();
-
   tongue.extend();
+  pros::delay(500);
 
-  chassis.pid_drive_set(25, DRIVE_SPEED, true);
+  chassis.pid_drive_set(20, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);  //get all balls from left tube, emptying it out
-  ramp.move(127);
-  pros::delay(6000);
-  intake.move(0);
+  ramp.move(83);
+  pros::delay(3000);
+  chassis.pid_drive_set(-1, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  chassis.pid_drive_set(1, DRIVE_SPEED, true);
+  pros::delay(3000);
   ramp.move(0);
 
   chassis.pid_drive_set(-28, DRIVE_SPEED, true);
@@ -453,17 +456,16 @@ void newSkillsAuton(){
 
   tongue.retract();
 
-  chassis.pid_drive_set(25, DRIVE_SPEED, true);
+  chassis.pid_drive_set(12, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_turn_set(20, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
+  chassis.pid_drive_set(26, DRIVE_SPEED, true);
   chassis.pid_wait();
 
+  chassis.turn_relative(1080);
   chassis.drive_imu_reset();
 
   chassis.pid_turn_set(90, TURN_SPEED);
