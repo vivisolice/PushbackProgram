@@ -379,6 +379,41 @@ void measure_offsets() {
 // Make your own autonomous functions here!
 // . . . .
 
+void AWPfromSkills(){ //AWP used for Battle of the Bridge, code from newSkillsAuton
+  chassis.drive_imu_reset();
+
+  chassis.pid_drive_set(28, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+
+  tongue.extend();
+  pros::delay(500);
+
+  chassis.pid_drive_set(10, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  intake.move(127);    //take out all balls from right tube
+  ramp.move(63);
+  pros::delay(3000);
+  chassis.pid_drive_set(-1, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  chassis.pid_drive_set(1, DRIVE_SPEED, true);
+  pros::delay(3000);
+  ramp.move(0);
+
+  chassis.pid_drive_set(-28, DRIVE_SPEED, true);
+  chassis.pid_wait();   //score all 3 balls into right long goal
+  ramp.move(127);
+  flipper.move(127);
+  pros::delay(9000);
+  intake.move(0);
+  ramp.move(0);
+  flipper.move(0);
+  tongue.retract();
+}
+
 void newSkillsAuton(){
   //ALL DRIVE VALUES NEED TO BE ADJUSTED
   chassis.drive_imu_reset();
@@ -620,6 +655,8 @@ void newSkillsAuton(){
   //PARK, end of auton */
 
 }
+
+
 
 void newrightAWP(){
   

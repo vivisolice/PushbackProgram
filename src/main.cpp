@@ -73,6 +73,7 @@ void initialize() {
       // {"Boomerang\n\nGo to (0, 24, 45) then come back to (0, 0, 0)", odom_boomerang_example},
       // {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
       // {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
+        {"New AWP route taken from the newSkillsAuton", AWPfromSkills},
         {"New Updated Skills Route", newSkillsAuton},
         {"New Updated Right AWP Route", newrightAWP},
         {"New Updated Left AWP Route", newleftAWP},
@@ -315,6 +316,7 @@ void opcontrol() {
 
 }
 
+void AWPfromSkills()
 void newSkillsAuton();
 void newrightAWP();
 void newleftAWP();
