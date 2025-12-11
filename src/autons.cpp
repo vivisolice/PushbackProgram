@@ -414,7 +414,7 @@ void newSkillsAuton(){
   flipper.move(0);
 
   tongue.retract();
-  chassis.pid_drive_set(10, DRIVE_SPEED, true);
+  chassis.pid_drive_set(5, DRIVE_SPEED, true);
 
   chassis.pid_drive_set(17, DRIVE_SPEED, false);
   chassis.pid_wait();
@@ -431,11 +431,11 @@ void newSkillsAuton(){
   tongue.extend();
   pros::delay(500);
 
-  chassis.pid_drive_set(20, DRIVE_SPEED, true);
+  chassis.pid_drive_set(25, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);  //get all balls from left tube, emptying it out
-  ramp.move(83);
+  ramp.move(64);
   pros::delay(3000);
   chassis.pid_drive_set(-1, DRIVE_SPEED, true);
   chassis.pid_wait();
@@ -456,16 +456,16 @@ void newSkillsAuton(){
 
   tongue.retract();
 
-  chassis.pid_drive_set(12, DRIVE_SPEED, true);
+  chassis.pid_drive_set(24, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(20, TURN_SPEED);
+  chassis.pid_turn_set(13, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(26, DRIVE_SPEED, true);
+  chassis.pid_drive_set(47, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.turn_relative(1080);
+  
   chassis.drive_imu_reset();
 
   chassis.pid_turn_set(90, TURN_SPEED);

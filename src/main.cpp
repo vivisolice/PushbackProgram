@@ -298,7 +298,7 @@ void opcontrol() {
     }
     else{
       flipper.move(0);
-    }
+    } 
 
     if (master.get_digital_new_press(DIGITAL_A)){
       tongue.toggle();
