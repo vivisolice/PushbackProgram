@@ -379,7 +379,7 @@ void measure_offsets() {
 // Make your own autonomous functions here!
 // . . . .
 
-void AWPfromSkills(){ //AWP used for Battle of the Bridge, code from newSkillsAuton
+void AWPfromSkillsRight(){ //AWP used for Battle of the Bridge, code from newSkillsAuton
   chassis.drive_imu_reset();
 
   chassis.pid_drive_set(28, DRIVE_SPEED, true);
@@ -389,25 +389,54 @@ void AWPfromSkills(){ //AWP used for Battle of the Bridge, code from newSkillsAu
   chassis.pid_wait();
 
   tongue.extend();
-  pros::delay(500);
+  intake.move(127);
 
-  chassis.pid_drive_set(10, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  intake.move(127);    //take out all balls from right tube
+  //take out all balls from right tube
   ramp.move(63);
-  pros::delay(3000);
-  chassis.pid_drive_set(-1, DRIVE_SPEED, true);
-  chassis.pid_wait();
-  chassis.pid_drive_set(1, DRIVE_SPEED, true);
-  pros::delay(3000);
+  pros::delay(2500);
   ramp.move(0);
 
   chassis.pid_drive_set(-28, DRIVE_SPEED, true);
   chassis.pid_wait();   //score all 3 balls into right long goal
+  
   ramp.move(127);
   flipper.move(127);
-  pros::delay(9000);
+  pros::delay(5000);
+  intake.move(0);
+  ramp.move(0);
+  flipper.move(0);
+  tongue.retract();
+}
+
+void AWPfromSkillsLeft(){ //AWP used for Battle of the Bridge, code from newSkillsAuton
+  chassis.drive_imu_reset();
+
+  chassis.pid_drive_set(28, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_wait();
+
+  tongue.extend();
+  intake.move(127);
+
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //take out all balls from left tube
+  ramp.move(63);
+  pros::delay(2500);
+  ramp.move(0);
+
+  chassis.pid_drive_set(-28, DRIVE_SPEED, true);
+  chassis.pid_wait();   //score all 3 balls into left long goal
+
+  ramp.move(127);
+  flipper.move(127);
+  pros::delay(5000);
   intake.move(0);
   ramp.move(0);
   flipper.move(0);
@@ -425,12 +454,12 @@ void newSkillsAuton(){
   chassis.pid_wait();
 
   tongue.extend();
-  pros::delay(500);
+  intake.move(127);
 
-  chassis.pid_drive_set(10, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  intake.move(127);    //take out all balls from right tube
+  //take out all balls from right tube
   ramp.move(63);
   pros::delay(3000);
   chassis.pid_drive_set(-1, DRIVE_SPEED, true);
@@ -449,7 +478,7 @@ void newSkillsAuton(){
   flipper.move(0);
 
   tongue.retract();
-  chassis.pid_drive_set(5, DRIVE_SPEED, true);
+  chassis.pid_drive_set(2, 40, true);
 
   chassis.pid_drive_set(17, DRIVE_SPEED, false);
   chassis.pid_wait();
@@ -466,7 +495,7 @@ void newSkillsAuton(){
   tongue.extend();
   pros::delay(500);
 
-  chassis.pid_drive_set(25, DRIVE_SPEED, true);
+  chassis.pid_drive_set(30, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);  //get all balls from left tube, emptying it out
@@ -494,14 +523,17 @@ void newSkillsAuton(){
   chassis.pid_drive_set(24, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(13, TURN_SPEED);
+  chassis.pid_turn_set(10, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(47, DRIVE_SPEED, true);
+  chassis.pid_drive_set(32, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  
-  chassis.drive_imu_reset();
+  chassis.pid_turn_set(0, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(30, DRIVE_SPEED, true);
+  chassis.pid_wait();
 
   chassis.pid_turn_set(90, TURN_SPEED);
   chassis.pid_wait();
@@ -660,7 +692,7 @@ void newSkillsAuton(){
 
 void newrightAWP(){
   
-  //the robot starts at an angle, the back on the very corner of the red goal zone
+  //the robot starts at an angle?, the back on the very corner of the red goal zone
   chassis.drive_imu_reset();
 
   intake.move(127);
@@ -669,19 +701,11 @@ void newrightAWP(){
   chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_turn_set(45, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(6, DRIVE_SPEED, false);
+  chassis.pid_drive_set(10, 85, false);
   chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-90, TURN_SPEED);
-  chassis.pid_wait();
-  
-  chassis.pid_drive_set(6, DRIVE_SPEED, false);
-  chassis.pid_wait();    //got the 3 balls in the middle area
 
   pros::delay(500);
 
@@ -690,7 +714,7 @@ void newrightAWP(){
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(-45, TURN_SPEED);   //align with center lower goal
+  chassis.pid_turn_set(-90, TURN_SPEED);
   chassis.pid_wait();
 
   chassis.pid_drive_set(15, DRIVE_SPEED, true);
@@ -698,52 +722,34 @@ void newrightAWP(){
 
   intake.move(-127);
   ramp.move(-127);
-  pros::delay(2500);
+  pros::delay(4000);
   intake.move(0);
-  ramp.move(0);  //score 4 balls into lower center goal
+  ramp.move(0); //score 4 balls into lower center goal
 
-  chassis.pid_drive_set(-15, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-38, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
   
   chassis.pid_turn_set(-135, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(25, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(25, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(90, TURN_SPEED);  //align with right tube
-  chassis.pid_wait();
+  chassis.pid_wait(); //align with right tube
 
   tongue.extend();
+  intake.move(127);
 
-  chassis.pid_drive_set(30, DRIVE_SPEED, true);
+  chassis.pid_drive_set(20, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  intake.move(127);
-  ramp.move(127);
-  pros::delay(6000);
-  intake.move(0);
+  ramp.move(63);
+  pros::delay(2500);
   ramp.move(0);  //get all 6 balls from within the right tube
 
   chassis.pid_drive_set(-28, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  intake.move(127);
   ramp.move(127);
   flipper.move(127);
-  pros::delay(6000);
+  pros::delay(5000);
   intake.move(0);
   ramp.move(0);
   flipper.move(0);  //score into long goal
@@ -764,18 +770,10 @@ void newleftAWP(){
   chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-90, TURN_SPEED);
+  chassis.pid_turn_set(-45, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(6, DRIVE_SPEED, false);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassis.pid_wait();
-  
-  chassis.pid_drive_set(6, DRIVE_SPEED, false);
+  chassis.pid_drive_set(10, 85, false);
   chassis.pid_wait();    //get the 3 balls in the middle area
 
   pros::delay(500);
@@ -785,7 +783,7 @@ void newleftAWP(){
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(-45, TURN_SPEED);   //align back of robot with high center goal
+  chassis.pid_turn_set(-90, TURN_SPEED);   //align back of robot with high center goal
   chassis.pid_wait();
 
   chassis.pid_drive_set(-15, DRIVE_SPEED, true);
@@ -799,45 +797,27 @@ void newleftAWP(){
   ramp.move(0); 
   flipper.move(0);    //score 4 balls into lower center goal
 
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-  
-  chassis.pid_turn_set(-45, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(25, DRIVE_SPEED, true);
+  chassis.pid_drive_set(38, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(25, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-90, TURN_SPEED);  //align with left tube
+  chassis.pid_turn_set(-45, TURN_SPEED);  //align with left tube
   chassis.pid_wait();
 
   tongue.extend();
+  intake.move(127);
 
-  chassis.pid_drive_set(30, DRIVE_SPEED, true);
+  chassis.pid_drive_set(20, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  intake.move(127);
-  ramp.move(127);
-  pros::delay(6000);
-  intake.move(0);
+  ramp.move(63);
+  pros::delay(2500);
   ramp.move(0);  //get all 6 balls from within the left tube
 
   chassis.pid_drive_set(-28, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  intake.move(127);
   ramp.move(127);
   flipper.move(127);
   pros::delay(6000);
