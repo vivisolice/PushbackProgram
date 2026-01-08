@@ -401,7 +401,7 @@ void AWPfromSkillsRight(){ //AWP used for Battle of the Bridge, code from newSki
 
   chassis.pid_drive_set(-28, DRIVE_SPEED, true);
   chassis.pid_wait();   //score all 3 balls into right long goal
-  
+
   ramp.move(127);
   flipper.move(127);
   pros::delay(5000);
@@ -1237,4 +1237,55 @@ void autonomousWinPoint3(){
 
   intake.move(0);
   ramp.move(0);
+}
+void KalahariSkills(){
+  chassis.drive_imu_reset();
+
+  chassis.pid_drive_set(28, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
+
+  tongue.extend();
+  intake.move(127);
+
+  chassis.pid_drive_set(18, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  //take out all balls from right tube
+  ramp.move(127);
+  pros::delay(3000);
+  chassis.pid_drive_set(-1, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  chassis.pid_drive_set(1, DRIVE_SPEED, true);
+  pros::delay(3000);
+  ramp.move(0);
+  //Move to other side here:
+  // chassis.pid_drive_set(-14, DRIVE_SPEED, true);
+  // //First score here:
+  // tongue.extend();
+  // intake.move(127);
+
+  // chassis.pid_drive_set(15, DRIVE_SPEED, true);
+  // chassis.pid_wait();
+
+  // //take out all balls from right tube
+  // ramp.move(127);
+  // pros::delay(3000);
+  // chassis.pid_drive_set(-1, DRIVE_SPEED, true);
+  // chassis.pid_wait();
+  // chassis.pid_drive_set(1, DRIVE_SPEED, true);
+  // pros::delay(3000);
+  // ramp.move(0);
+
+  // chassis.pid_drive_set(-28, DRIVE_SPEED, true);
+  // chassis.pid_wait();   //score all 3 balls into right long goal
+  // ramp.move(127);
+  // flipper.move(127);
+  // pros::delay(9000);
+  // intake.move(0);
+  // ramp.move(0);
+  // flipper.move(0);
+
 }
