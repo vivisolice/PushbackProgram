@@ -83,6 +83,7 @@ void initialize() {
         {"Win Point", autonomousWinPoint}, //right side
         {"Win Point 2", autonomousWinPoint2}, //left side
         {"Win Point 3", autonomousWinPoint3}, //new version of right side
+        {"New Skills Route for Kalahari", kalahariSkills2},
   });
 
   // Initialize chassis and auton selector
@@ -328,4 +329,5 @@ void autonomousWinPoint2();
 void autonomousWinPoint3();
 void autonomousSKills();
 void KalahariSkills();
+void kalahariSkills2();
 

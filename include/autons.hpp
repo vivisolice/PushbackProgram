@@ -26,3 +26,4 @@ void autonomousWinPoint();
 void autonomousWinPoint2();
 void autonomousWinPoint3();
 void KalahariSkills();
+void kalahariSkills2();
