@@ -1259,7 +1259,7 @@ void KalahariSkills(){
   chassis.pid_drive_set(-1, DRIVE_SPEED, true);
   chassis.pid_wait();
   chassis.pid_drive_set(1, DRIVE_SPEED, true);
-  pros::delay(3000);
+  pros::delay(2000);
   ramp.move(0);
   chassis.pid_wait();
 
@@ -1275,16 +1275,16 @@ void KalahariSkills(){
   chassis.pid_drive_set(42.5, DRIVE_SPEED, true);
   chassis.pid_wait(); //move foward
 
-  chassis.pid_turn_set(292, TURN_SPEED);
+  chassis.pid_turn_set(295, TURN_SPEED); //originally 292
   chassis.pid_wait(); // turn towards opp side 
   
-  chassis.pid_drive_set(55.5, DRIVE_SPEED, true);
+  chassis.pid_drive_set(54.5, DRIVE_SPEED, true); // originally 55.5
   chassis.pid_wait(); //move foward
 
   chassis.pid_turn_set(270, TURN_SPEED);
   chassis.pid_wait(); // turn towards goal 
 
-  chassis.pid_drive_set(-14, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-20, DRIVE_SPEED, true);
   chassis.pid_wait(); //move foward
 
   //chassis.drive_imu_reset();//imu reset
@@ -1296,11 +1296,14 @@ void KalahariSkills(){
   intake.move(0);
   ramp.move(0);
   flipper.move(0);
-  tongue.retract();
 
+  tongue.extend();
+  chassis.pid_wait();
   chassis.pid_drive_set(28, DRIVE_SPEED, true);
+  chassis.pid_wait();
 
   //take out all of the balls from the tube across from original tube
+  intake.move(127);
   ramp.move(127);
   pros::delay(3000);
   chassis.pid_drive_set(-1, DRIVE_SPEED, true);
@@ -1311,6 +1314,7 @@ void KalahariSkills(){
   chassis.pid_wait();
 
   chassis.pid_drive_set(-28, DRIVE_SPEED, true);
+  chassis.pid_wait();
 
   ramp.move(127);
   flipper.move(127);
@@ -1320,9 +1324,6 @@ void KalahariSkills(){
   flipper.move(0);
   tongue.retract();
   
-
-
-
 
   //Move to other side here:
   // chassis.pid_drive_set(-14, DRIVE_SPEED, true);
