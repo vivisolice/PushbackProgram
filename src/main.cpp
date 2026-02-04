@@ -1,5 +1,13 @@
 #include "main.h"
 
+
+
+
+
+
+
+
+
 ////////
 // For installation, upgrading, documentations, and tutorials, check out our website!
 // https://ez-robotics.github.io/EZ-Template/
@@ -73,8 +81,9 @@ void initialize() {
       // {"Boomerang\n\nGo to (0, 24, 45) then come back to (0, 0, 0)", odom_boomerang_example},
       // {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
       // {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
-        {"Kalahari Skills Auton", KalahariSkills},
+        
         {"New Right AWP route taken from the newSkillsAuton", AWPfromSkillsRight},
+        {"Kalahari Skills Auton", KalahariSkills},
         {"New Left AWP route taken from the newSkillsAuton", AWPfromSkillsLeft},
         {"B Skills Route", newSkillsAuton},
         {"New Updated Right AWP Route", newrightAWP},
@@ -83,7 +92,7 @@ void initialize() {
         {"Win Point", autonomousWinPoint}, //right side
         {"Win Point 2", autonomousWinPoint2}, //left side
         {"Win Point 3", autonomousWinPoint3}, //new version of right side
-        {"New Skills Route for Kalahari", kalahariSkills2},
+        {"1 inch", kalahariSkills2},
   });
 
   // Initialize chassis and auton selector
@@ -304,13 +313,8 @@ void opcontrol() {
       flipper.move(0);
     } 
 
-    if (master.get_digital_new_press(DIGITAL_A)){
-      tongue.toggle();
-    }
-
-    if (master.get_digital_new_press(DIGITAL_B)){
-      wing.toggle();
-    }
+    tongue.button_toggle(master.get_digital(DIGITAL_A));
+    wing.button_toggle(master.get_digital(DIGITAL_B));
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
 
@@ -318,6 +322,7 @@ void opcontrol() {
   }
 
 }
+
 
 void AWPfromSkillsRight();
 void AWPfromSkillsLeft();

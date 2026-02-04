@@ -11,5 +11,5 @@ inline pros::Motor ramp (12);
 inline pros::Motor flipper (13);
 // inline pros::Motor intake(1);
 // inline pros::adi::DigitalIn limit_switch('A');
-inline pros::adi::Pneumatics tongue('C',false);
-inline pros::adi::Pneumatics wing ('B', false);
+inline ez::Piston tongue('C');
+inline ez::Piston wing ('B');
