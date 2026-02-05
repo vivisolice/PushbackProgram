@@ -692,7 +692,7 @@ void newSkillsAuton(){
 
 void newrightAWP(){
   
-  //the robot starts at an angle?, the back on the very corner of the red goal zone
+  //the with the edge of the aligner touching the inner corner of the black corner on the park zone
   chassis.drive_imu_reset();
 
   intake.move(127);
@@ -770,63 +770,69 @@ void newleftAWP(){
 
   chassis.drive_imu_reset();
 
-  intake.move(127);
+  intake.move(63);
   ramp.move(127);
 
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
+  chassis.pid_drive_set(8.5, DRIVE_SPEED, true); //orig 10
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-45, TURN_SPEED);
+  chassis.pid_turn_set(-50, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(10, 85, false);
+  chassis.pid_drive_set(10, 45, false);
   chassis.pid_wait();    //get the 3 balls in the middle area
 
-  pros::delay(500);
+  tongue.set(true);
+
+  chassis.pid_drive_set(10, 45, false);
+  chassis.pid_wait();
+
+  pros::delay(2000);
 
   intake.move(0);
   ramp.move(0);
+  tongue.set(false);
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(-90, TURN_SPEED);   //align back of robot with high center goal
+  chassis.pid_turn_set(-95, TURN_SPEED); 
   chassis.pid_wait();
 
-  chassis.pid_drive_set(-15, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-13, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);
   ramp.move(127);
   flipper.move(-127);
-  pros::delay(2500);
+  pros::delay(4000);
   intake.move(0);
   ramp.move(0); 
-  flipper.move(0);    //score 4 balls into lower center goal
+  flipper.move(0); 
 
-  chassis.pid_drive_set(38, DRIVE_SPEED, true);
+  chassis.pid_drive_set(47.5, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(-45, TURN_SPEED);  //align with left tube
+  chassis.pid_turn_set(-45, TURN_SPEED); //orig 135
   chassis.pid_wait();
 
   tongue.set(true);
   intake.move(127);
 
-  chassis.pid_drive_set(20, DRIVE_SPEED, true);
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
   chassis.pid_wait();
 
-  ramp.move(63);
+  ramp.move(127);
   pros::delay(2500);
   ramp.move(0);  //get all 6 balls from within the left tube
 
-  chassis.pid_drive_set(-28, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-27.5, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   ramp.move(127);
   flipper.move(127);
-  pros::delay(6000);
+  pros::delay(5000);
   intake.move(0);
   ramp.move(0);
   flipper.move(0);  //score into long goal
@@ -836,414 +842,7 @@ void newleftAWP(){
   //finish, end of 15 second autonomous period.
 }
 
-void autonomousSKills(){
 
-  chassis.drive_imu_reset();
-
-  chassis.pid_drive_set(37, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassis.pid_wait();
-
-  tongue.set(true);
-
-  intake.move(127);
-  ramp.move(127);
-
-  chassis.pid_drive_set(35, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127);
-  ramp.move(127);
-  
-  pros::delay(6000);
-
-  ramp.move(0);
-  intake.move(0); 
-
-  tongue.set(false);
-
-  chassis.pid_drive_set(-28, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127); 
-  ramp.move(127);
-  flipper.move(127);//score balls into long goal
-
-  pros::delay(7000);
-
-  ramp.move(0);
-  flipper.move(0);
-  intake.move(0);//stop motor, at this point the robots back is facing the long goal zone
-
-  chassis.pid_drive_set(12, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(-180, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(85, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(90, TURN_SPEED);
-
-  tongue.set(true);
-
-  intake.move(127);
-  ramp.move(127);
-
-  chassis.pid_drive_set(35, DRIVE_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-5, 130, false);
-  chassis.pid_wait();
-  chassis.pid_drive_set(10, 130, false);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-5, 130, false);
-  chassis.pid_wait();
-  chassis.pid_drive_set(10, 130, false);
-  chassis.pid_wait();
-
-  pros::delay(800);
-
-  intake.move(0);
-  ramp.move(0);
-
-  chassis.pid_drive_set(-20, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(70, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(90, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(135, TURN_SPEED); //line up with red ball near lower goal entrance
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(20, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127);
-  ramp.move(127);
-
-  pros::delay(1500);
-
-  intake.move(0);
-  ramp.move(0);
-
-  chassis.pid_drive_set(20, DRIVE_SPEED, true); //reach lower center goal
-  chassis.pid_wait();
-
-  intake.move(-127);
-  ramp.move(-127); //score all 7 red balls into lower center goal
-
-  pros::delay(7000);
-
-  intake.move(0);
-  ramp.move(0);
-
-  chassis.pid_drive_set(-15, DRIVE_SPEED, false);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-135, TURN_SPEED); //45 degrees + 90 degrees
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(40, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(25, DRIVE_SPEED, true); //enter the red parking zone to park robot
-  chassis.pid_wait();
-  //end of autonomous, no use of flipper because I don't know what that does :), though might be useful for more efficiency to go for higher center goal than lower one.
-  //Auto ends with a long goal control zone filled, lower center goal control zone, cleared blue and red parking zone, emptied tube, and robot parked in red zone.
-  
-}
-
-void autonomousWinPoint(){
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_drive_set(20, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(-90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(17, DRIVE_SPEED, false);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassis.pid_wait();
-
-  tongue.set(true);
-
-  chassis.pid_drive_set(30, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127);
-  ramp.move(127);
-  /*
-  chassis.drive_imu_reset();
-  chassis.pid_turn_set(25, TURN_SPEED);
-  chassis.drive_imu_reset();
-  chassis.pid_turn_set(-50, TURN_SPEED);
-  chassis.drive_imu_reset();
-  chassis.pid_turn_set(50, TURN_SPEED);
-  chassis.drive_imu_reset();
-  chassis.pid_turn_set(-50, TURN_SPEED);
-  chassis.drive_imu_reset();
-  chassis.pid_turn_set(50, TURN_SPEED);
-  chassis.drive_imu_reset();
-  chassis.pid_turn_set(-50, TURN_SPEED);
-  chassis.drive_imu_reset();
-  chassis.pid_turn_set(50, TURN_SPEED);
-  chassis.drive_imu_reset();
-  chassis.pid_turn_set(-50, TURN_SPEED);
-*/
-  pros::delay(3000);
-
-  intake.move(0);
-  ramp.move(0);
-  tongue.set(false);
-
-  chassis.pid_drive_set(-29, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127);
-  ramp.move(127);
-  flipper.move(127);
-
-  pros::delay(4000);
-
-  intake.move(0);
-  ramp.move(0);
-  flipper.move(0);
-
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(135, TURN_SPEED);
-  chassis.pid_wait();
-
-  intake.move(127);
-  ramp.move(127);
-
-  chassis.pid_drive_set(45, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(-127);
-  ramp.move(-127);
-
-  pros::delay(1500);
-
-  intake.move(0);
-  ramp.move(0);
-  //finish
-
-}
-
-
-void autonomousWinPoint2(){
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_drive_set(20, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-90, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(17, DRIVE_SPEED, false);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-90, TURN_SPEED);
-  chassis.pid_wait();
-
-  tongue.set(true);
-
-  chassis.pid_drive_set(30, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127);
-  ramp.move(127);
-
-  pros::delay(3000);
-
-  intake.move(0);
-  ramp.move(0);
-
-  tongue.set(false);
-
-  chassis.pid_drive_set(-29, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127);
-  ramp.move(127);
-  flipper.move(127);
-
-  pros::delay(4000);
-
-  intake.move(0);
-  ramp.move(0);
-  flipper.move(0);
-
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(-135, TURN_SPEED);
-  chassis.pid_wait();
-  
-  intake.move(127);
-  ramp.move(127);
-
-  chassis.pid_drive_set(25, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  pros::delay(1000);
-
-  intake.move(0);
-  ramp.move(0);
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(180, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(-20, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127); //make balls leave from the back into the higher center goal
-  ramp.move(127);
-
-  pros::delay(1500);
-
-  intake.move(0);
-  ramp.move(0);
-  //finish
-}
-
-void autonomousWinPoint3(){
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_drive_set(37, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(90, TURN_SPEED);
-  chassis.pid_wait();
-
-  tongue.set(true);
-
-  chassis.pid_drive_set(30, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127);
-  ramp.move(127);
-
-  pros::delay(3000);
-
-  intake.move(0);
-  ramp.move(0);
-  tongue.set(false);
-
-  chassis.pid_drive_set(-25, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(127);
-  ramp.move(127);
-  flipper.move(127);
-
-  pros::delay(4000);
-
-  intake.move(0);
-  ramp.move(0);
-  flipper.move(0);
-
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  chassis.drive_imu_reset();
-
-  chassis.pid_turn_set(135, TURN_SPEED);
-  chassis.pid_wait();
-
-  intake.move(127);
-  ramp.move(127);
-
-  chassis.pid_drive_set(45, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  intake.move(-127);
-  ramp.move(-127);
-
-  pros::delay(1500);
-
-  intake.move(0);
-  ramp.move(0);
-}
 void KalahariSkills(){
   chassis.drive_imu_reset();
 

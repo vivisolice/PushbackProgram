@@ -86,12 +86,8 @@ void initialize() {
         {"Kalahari Skills Auton", KalahariSkills},
         {"New Left AWP route taken from the newSkillsAuton", AWPfromSkillsLeft},
         {"B Skills Route", newSkillsAuton},
-        {"New Updated Right AWP Route", newrightAWP},
-        {"New Updated Left AWP Route", newleftAWP},
-        {"Skills", autonomousSKills},
-        {"Win Point", autonomousWinPoint}, //right side
-        {"Win Point 2", autonomousWinPoint2}, //left side
-        {"Win Point 3", autonomousWinPoint3}, //new version of right side
+        {"New Updated Right AWP Route 2026 \nGoes to the middle then side", newrightAWP},
+        {"New Updated Left AWP Route 2026 \nGoes to the middle then side", newleftAWP},
         {"1 inch", kalahariSkills2},
   });
 
@@ -329,10 +325,6 @@ void AWPfromSkillsLeft();
 void newSkillsAuton();
 void newrightAWP();
 void newleftAWP();
-void autonomousWinPoint();
-void autonomousWinPoint2();
-void autonomousWinPoint3();
-void autonomousSKills();
 void KalahariSkills();
 void kalahariSkills2();
 
