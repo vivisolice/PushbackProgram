@@ -18,8 +18,6 @@ void odom_boomerang_injected_pure_pursuit_example();
 void measure_offsets();
 void AWPfromSkillsRight();
 void AWPfromSkillsLeft();
-void newSkillsAuton();
 void newrightAWP();
 void newleftAWP();
 void KalahariSkills();
-void kalahariSkills2();

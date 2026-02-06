@@ -83,12 +83,10 @@ void initialize() {
       // {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
         
         {"Kalahari Skills Auton", KalahariSkills}, 
-      {"New Right AWP route taken from the newSkillsAuton", AWPfromSkillsRight},
+        {"New Right AWP route taken from the newSkillsAuton", AWPfromSkillsRight},
         {"New Left AWP route taken from the newSkillsAuton", AWPfromSkillsLeft},
-        {"B Skills Route", newSkillsAuton},
         {"New Updated Right AWP Route 2026 \nGoes to the middle then side", newrightAWP},
         {"New Updated Left AWP Route 2026 \nGoes to the middle then side", newleftAWP},
-        {"1 inch", kalahariSkills2},
   });
 
   // Initialize chassis and auton selector
