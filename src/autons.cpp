@@ -462,7 +462,7 @@ void newrightAWP(){
 
   tongue.set(true);
 
-  chassis.pid_drive_set(9, 45, false);
+  chassis.pid_drive_set(10, 45, false);//ORIG 9
   chassis.pid_wait();
 
   pros::delay(2000);
@@ -526,18 +526,18 @@ void newleftAWP(){
   intake.move(63);
   ramp.move(127);
 
-  chassis.pid_drive_set(8.5, DRIVE_SPEED, true); //orig 10
+  chassis.pid_drive_set(10, DRIVE_SPEED, true); //orig 10
   chassis.pid_wait();
 
   chassis.pid_turn_set(-50, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(10, 45, false);
+  chassis.pid_drive_set(10.5, 45, false);
   chassis.pid_wait();    //get the 3 balls in the middle area
 
   tongue.set(true);
 
-  chassis.pid_drive_set(10, 45, false);
+  chassis.pid_drive_set(11, 45, false);
   chassis.pid_wait();
 
   pros::delay(2000);
@@ -548,10 +548,10 @@ void newleftAWP(){
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(-95, TURN_SPEED); 
+  chassis.pid_turn_set(-90, TURN_SPEED); 
   chassis.pid_wait();
 
-  chassis.pid_drive_set(-13, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-12.5, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);
@@ -562,7 +562,7 @@ void newleftAWP(){
   ramp.move(0); 
   flipper.move(0); 
 
-  chassis.pid_drive_set(47.5, DRIVE_SPEED, true);
+  chassis.pid_drive_set(47, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
@@ -573,7 +573,7 @@ void newleftAWP(){
   tongue.set(true);
   intake.move(127);
 
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
+  chassis.pid_drive_set(16, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   ramp.move(127);
