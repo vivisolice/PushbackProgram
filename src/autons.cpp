@@ -713,7 +713,7 @@ void KalahariSkills(){
   ramp.move(0);
   chassis.pid_wait(); //All balls removed from the 3rd tube
 
-  chassis.pid_drive_set(-14, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-12.5, DRIVE_SPEED, true);//14
   chassis.pid_wait(); // move back
 
   chassis.pid_turn_set(56, TURN_SPEED);
@@ -722,7 +722,7 @@ void KalahariSkills(){
   tongue.set(false);
   chassis.pid_wait();  
     
-  chassis.pid_drive_set(44.5, DRIVE_SPEED, true); //orig 43.5
+  chassis.pid_drive_set(46.5, DRIVE_SPEED, true); //orig 44.5
   chassis.pid_wait(); //move foward
 
   chassis.pid_turn_set(115, TURN_SPEED); //originally 292
