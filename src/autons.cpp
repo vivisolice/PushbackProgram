@@ -548,10 +548,10 @@ void newleftAWP(){
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(-90, TURN_SPEED); 
+  chassis.pid_turn_set(-83, TURN_SPEED); 
   chassis.pid_wait();
 
-  chassis.pid_drive_set(-12.5, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-14, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   intake.move(127);
