@@ -613,7 +613,7 @@ void KalahariSkills(){
   chassis.pid_wait();
 
   //take out all balls from right tube
-  ramp.move(127);
+  ramp.move(83);
   pros::delay(2500);
   chassis.pid_drive_set(-1, DRIVE_SPEED, true);
   chassis.pid_wait();
@@ -653,7 +653,11 @@ void KalahariSkills(){
   intake.move(127);//new
   ramp.move(127);
   flipper.move(127);
-  pros::delay(5000);
+  pros::delay(2250);
+  ramp.move(0);
+  pros::delay(250);
+  ramp.move(127);
+  pros::delay(2500);
   intake.move(0);
   ramp.move(0);
   flipper.move(0);
@@ -666,7 +670,7 @@ void KalahariSkills(){
 
   //take out all of the balls from the 2nd tube
   intake.move(127);
-  ramp.move(127);
+  ramp.move(83);
   pros::delay(3000);
   chassis.pid_drive_set(-1, DRIVE_SPEED, true);
   chassis.pid_wait();
@@ -680,7 +684,11 @@ void KalahariSkills(){
 
   ramp.move(127);
   flipper.move(127);
-  pros::delay(5000);
+  pros::delay(2250);
+  ramp.move(0);
+  pros::delay(250);
+  ramp.move(127);
+  pros::delay(2500);
   intake.move(0);
   ramp.move(0);
   flipper.move(0);
@@ -696,7 +704,7 @@ void KalahariSkills(){
   chassis.pid_drive_set(88, DRIVE_SPEED, true); 
   chassis.pid_wait(); // move foward 
 
-   chassis.pid_turn_set(270, TURN_SPEED);
+   chassis.pid_turn_set(265, TURN_SPEED);
   chassis.pid_wait(); //turn towads 3rd tube
 
   //opposite side
@@ -704,7 +712,7 @@ void KalahariSkills(){
   intake.move(127);
   chassis.pid_drive_set(16, DRIVE_SPEED, true);
   chassis.pid_wait(); // move foward
-  ramp.move(127);
+  ramp.move(83);
   pros::delay(3000);
   chassis.pid_drive_set(-1, DRIVE_SPEED, true);
   chassis.pid_wait();
@@ -742,7 +750,11 @@ void KalahariSkills(){
   //score the points into the long goal
   ramp.move(127);
   flipper.move(127);
-  pros::delay(5000);
+  pros::delay(2250);
+  ramp.move(0);
+  pros::delay(250);
+  ramp.move(127);
+  pros::delay(2500);
   intake.move(0);
   ramp.move(0);
   flipper.move(0);
@@ -792,7 +804,7 @@ void KalahariSkills(){
   chassis.pid_turn_set(0, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(38, 137, true);
+  chassis.pid_drive_set(45, 137, true);
   chassis.pid_wait();//Park and push balls out
 
   chassis.pid_drive_set(-3,DRIVE_SPEED, true);
