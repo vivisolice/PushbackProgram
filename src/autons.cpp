@@ -638,13 +638,13 @@ void KalahariSkills(){
   chassis.pid_turn_set(295, TURN_SPEED); //originally 292
   chassis.pid_wait(); // turn towards opp side 
   
-  chassis.pid_drive_set(56, DRIVE_SPEED, true); // originally 53.5
+  chassis.pid_drive_set(57, DRIVE_SPEED, true); // originally 56
   chassis.pid_wait(); //move foward
 
   chassis.pid_turn_set(270, TURN_SPEED);
   chassis.pid_wait(); // turn towards goal 
 
-  chassis.pid_drive_set(-23, DRIVE_SPEED, true); //-20
+  chassis.pid_drive_set(-24.5, DRIVE_SPEED, true); //-23
   chassis.pid_wait(); //move foward
 
   //chassis.drive_imu_reset();//imu reset
@@ -675,7 +675,7 @@ void KalahariSkills(){
   chassis.pid_drive_set(-1, DRIVE_SPEED, true);
   chassis.pid_wait();
   chassis.pid_drive_set(1, DRIVE_SPEED, true);
-  pros::delay(1500);
+  pros::delay(1700);
   ramp.move(0);
   chassis.pid_wait();
 
@@ -695,7 +695,7 @@ void KalahariSkills(){
   tongue.set(false);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(14, DRIVE_SPEED, true);
+  chassis.pid_drive_set(13.5, DRIVE_SPEED, true);//14
   chassis.pid_wait(); // move foward
 
   chassis.pid_turn_set(180, TURN_SPEED);
@@ -723,7 +723,30 @@ void KalahariSkills(){
 
   chassis.pid_drive_set(-11, DRIVE_SPEED, true);//-12.5
   chassis.pid_wait(); // move back
+  
+  chassis.pid_turn_set(56, TURN_SPEED);
+  chassis.pid_wait();
 
+  tongue.set(false);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(33, DRIVE_SPEED, true); //orig 44.5
+  chassis.pid_wait(); //move foward
+
+  chassis.pid_turn_set(85, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(70, TURN_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(0, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(39, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  ////Old auton route
+  /*
   chassis.pid_turn_set(56, TURN_SPEED);
   chassis.pid_wait(); // turn towards middle 2nd time
 
@@ -790,6 +813,7 @@ void KalahariSkills(){
   chassis.pid_wait();
 
   */
+  /*
   chassis.pid_drive_set(12, DRIVE_SPEED, true);
   chassis.pid_wait();
 
@@ -804,7 +828,7 @@ void KalahariSkills(){
   chassis.pid_turn_set(0, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(45, 137, true);
+  chassis.pid_drive_set(38, 137, true);
   chassis.pid_wait();//Park and push balls out
 
   chassis.pid_drive_set(-3,DRIVE_SPEED, true);
@@ -813,7 +837,7 @@ void KalahariSkills(){
 
 
 
-
+*/
 
 
   
