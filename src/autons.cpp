@@ -628,6 +628,7 @@ void KalahariSkills(){
 
   chassis.pid_turn_set(236, TURN_SPEED);
   chassis.pid_wait(); // turn towards middle 
+  pros::delay(300);
 
   tongue.set(false);
   chassis.pid_wait();  
@@ -638,10 +639,10 @@ void KalahariSkills(){
   chassis.pid_turn_set(295, TURN_SPEED); //originally 292
   chassis.pid_wait(); // turn towards opp side 
   
-  chassis.pid_drive_set(57, DRIVE_SPEED, true); // originally 56
+  chassis.pid_drive_set(56.5, DRIVE_SPEED, true); // originally 57
   chassis.pid_wait(); //move foward
 
-  chassis.pid_turn_set(270, TURN_SPEED);
+  chassis.pid_turn_set(268.5, TURN_SPEED);
   chassis.pid_wait(); // turn towards goal 
 
   chassis.pid_drive_set(-24.5, DRIVE_SPEED, true); //-23
@@ -663,9 +664,9 @@ void KalahariSkills(){
   flipper.move(0);
 
   tongue.set(true);
-  chassis.pid_turn_set(270, TURN_SPEED);
+  chassis.pid_turn_set(267, TURN_SPEED);
   chassis.pid_wait();
-  chassis.pid_drive_set(33, DRIVE_SPEED, true);
+  chassis.pid_drive_set(33, 90, true);
   chassis.pid_wait();
 
   //take out all of the balls from the 2nd tube
@@ -736,14 +737,40 @@ void KalahariSkills(){
   chassis.pid_turn_set(85, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(70, TURN_SPEED, true);
+  intake.move(127);
+  ramp.move(83);
+  flipper.move(127);
+
+  chassis.pid_drive_set(77, TURN_SPEED, true);
   chassis.pid_wait();
+
+  chassis.pid_turn_set(10, TURN_SPEED);
+  chassis.pid_wait(); // turn towards park zone
+
+  chassis.pid_wait();
+  chassis.pid_drive_set(10, 127, true);
+  chassis.pid_wait();// adjust toungmech lenth 
+
+  tongue.set(true);
+  chassis.pid_wait(); // toung mech down infront of park
 
   chassis.pid_turn_set(0, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(39, DRIVE_SPEED, true);
+  flipper.move(0);
+
+  chassis.pid_drive_set(38, 127, true); 
+  chassis.pid_wait(); 
+
+  intake.move(127);
+  ramp.move(83);
+  flipper.move(127);// park and intake 
   chassis.pid_wait();
+  
+  tongue.set(false);
+  chassis.pid_wait();
+
+  
 
   ////Old auton route
   /*
