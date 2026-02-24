@@ -938,60 +938,69 @@ void sevenBallElim(){
   intake.move(127);
   ramp.move(63);
 
-  chassis.pid_drive_set(15, DRIVE_SPEED, true); //going forward
+  chassis.pid_drive_set(16, DRIVE_SPEED, true); //going forward, gets the balls in the center
   chassis.pid_wait();
-
-  /*
-  chassis.pid_turn_set(45, TURN_SPEED);
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(10, 45, false);
-  chassis.pid_wait();
-  */
 
   tongue.set(true);
 
-  chassis.pid_drive_set(10, 45, false);//ORIG 9
+  chassis.pid_drive_set(11.5, 45, false);
   chassis.pid_wait();
 
-  pros::delay(2000);
+  pros::delay(750);
 
   intake.move(0);
   ramp.move(0);
-  tongue.set(false);
+  //tongue.set(false);
 
   chassis.drive_imu_reset();
 
-  chassis.pid_turn_set(95, TURN_SPEED);
+  chassis.pid_turn_set(125, TURN_SPEED); //turns to the right to drive to the tube
   chassis.pid_wait();
+
+  intake.move(63);
   
-  chassis.pid_drive_set(34.5, DRIVE_SPEED, true);
+  chassis.pid_drive_set(32.25, DRIVE_SPEED, true); //drives forward to the tube area
   chassis.pid_wait();
 
   chassis.drive_imu_reset();
   
-  chassis.pid_turn_set(45, TURN_SPEED);
-  chassis.pid_wait(); //align with right tube
+  chassis.pid_turn_set(47, TURN_SPEED); //align with the right tube
+  chassis.pid_wait(); 
 
-  tongue.set(true);
   intake.move(127);
 
-  chassis.pid_drive_set(15, DRIVE_SPEED, true);
+  chassis.pid_drive_set(16.5, DRIVE_SPEED, true); //drives into the tube
   chassis.pid_wait();
 
-  ramp.move(127);
-  pros::delay(2500);
-  ramp.move(0);  //get 3 red balls from within the right tube
-
-  chassis.pid_drive_set(-27.5, DRIVE_SPEED, true);
+  //get 3 red balls from within the right tube
+  intake.move(127);
+  ramp.move(83);
+  pros::delay(1000);
+  chassis.pid_drive_set(-1, DRIVE_SPEED, true);
+  chassis.pid_wait();
+  chassis.pid_drive_set(1, DRIVE_SPEED, true);
+  pros::delay(1000);
+  ramp.move(0);
   chassis.pid_wait();
 
+  chassis.pid_drive_set(-27.5, 127, true); //drives backwards into the long goalzone
+  chassis.pid_wait();
+  
+  chassis.pid_turn_set(47, TURN_SPEED); //align with the right tube
+  chassis.pid_wait(); 
+
+  //score into long goal
   ramp.move(127);
   flipper.move(127);
-  pros::delay(5000);
-  intake.move(0);
-  ramp.move(0);
-  flipper.move(0);  //score into long goal
+  pros::delay(100);
+  intake.move(-127);
+  ramp.move(-127);
+  flipper.move(-127);
+  pros::delay(200);
+  intake.move(127);
+  ramp.move(127);
+  flipper.move(127);
+  pros::delay(10000);
 
   tongue.set(false);  
 }
