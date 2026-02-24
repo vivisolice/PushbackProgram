@@ -382,7 +382,7 @@ void measure_offsets() {
 void AWPfromSkillsRight(){ //AWP used for Battle of the Bridge, code from newSkillsAuton
   chassis.drive_imu_reset();
 
-  chassis.pid_drive_set(28, DRIVE_SPEED, true);
+  chassis.pid_drive_set(29, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.pid_turn_set(90, TURN_SPEED);
@@ -396,19 +396,48 @@ void AWPfromSkillsRight(){ //AWP used for Battle of the Bridge, code from newSki
 
   //take out all balls from right tube
   ramp.move(78);
-  pros::delay(1750);
+  pros::delay(1250);
   intake.move(0);
+
+  chassis.pid_turn_set(90, TURN_SPEED);
+  chassis.pid_wait();
 
   chassis.pid_drive_set(-28, DRIVE_SPEED, true);
   chassis.pid_wait();   //score all 3 balls into right long goal
 
   ramp.move(127);
   flipper.move(127);
-  pros::delay(5000);
+  pros::delay(3500);
   intake.move(0);
   ramp.move(0);
   flipper.move(0);
   tongue.set(false);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(18, DRIVE_SPEED, true);//17
+  chassis.pid_wait(); // back away from the goal
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(135, TURN_SPEED);
+  chassis.pid_wait(); // turn towards middle / goal 
+
+  chassis.pid_drive_set(29, 55, true);
+  chassis.pid_wait();
+
+  intake.move(127);
+  ramp.move(63);
+
+  chassis.pid_drive_set(19, 30, true); //15
+  chassis.pid_wait();
+
+  intake.move(-127);  //score balls into lower center goal
+  ramp.move(-127);
+  pros::delay(3500);
+  intake.move(0);
+  ramp.move(0);
+
+
 }
 
 void AWPfromSkillsLeft(){ //AWP used for Battle of the Bridge, code from newSkillsAuton
@@ -570,7 +599,7 @@ void newleftAWP(){
   chassis.pid_turn_set(-45, TURN_SPEED); //orig 135
   chassis.pid_wait();
 
-  tongue.set(true);
+  
   intake.move(127);
 
   chassis.pid_drive_set(16, DRIVE_SPEED, true);
@@ -581,8 +610,7 @@ void newleftAWP(){
   ramp.move(0);  //get all 6 balls from within the left tube
 
   chassis.pid_drive_set(-27.5, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
+ 
   ramp.move(127);
   flipper.move(127);
   pros::delay(5000);
@@ -639,14 +667,14 @@ void KalahariSkills(){
   chassis.pid_turn_set(295, TURN_SPEED); //originally 292
   chassis.pid_wait(); // turn towards opp side 
   
-  chassis.pid_drive_set(56.5, DRIVE_SPEED, true); // originally 57
+  chassis.pid_drive_set(56, DRIVE_SPEED, true); // originally 56.5
   chassis.pid_wait(); //move foward
 
   chassis.pid_turn_set(268.5, TURN_SPEED);
   chassis.pid_wait(); // turn towards goal 
 
   chassis.pid_drive_set(-24.5, DRIVE_SPEED, true); //-23
-  chassis.pid_wait(); //move foward
+  chassis.pid_wait(); //move backwards
 
   //chassis.drive_imu_reset();//imu reset
 
@@ -702,7 +730,7 @@ void KalahariSkills(){
   chassis.pid_turn_set(180, TURN_SPEED);
   chassis.pid_wait(); //turn towads left side 
 
-  chassis.pid_drive_set(88, DRIVE_SPEED, true); 
+  chassis.pid_drive_set(85, DRIVE_SPEED, true); //82
   chassis.pid_wait(); // move foward 
 
    chassis.pid_turn_set(265, TURN_SPEED);
@@ -711,7 +739,7 @@ void KalahariSkills(){
   //opposite side
   tongue.set(true);
   intake.move(127);
-  chassis.pid_drive_set(16, DRIVE_SPEED, true);
+  chassis.pid_drive_set(14, DRIVE_SPEED, true);
   chassis.pid_wait(); // move foward
   ramp.move(83);
   pros::delay(3000);
@@ -731,7 +759,7 @@ void KalahariSkills(){
   tongue.set(false);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(33, DRIVE_SPEED, true); //orig 44.5
+  chassis.pid_drive_set(34.5, DRIVE_SPEED, true); //orig 44.5
   chassis.pid_wait(); //move foward
 
   chassis.pid_turn_set(85, TURN_SPEED);
@@ -759,7 +787,7 @@ void KalahariSkills(){
 
   flipper.move(0);
 
-  chassis.pid_drive_set(38, 127, true); 
+  chassis.pid_drive_set(40, 127, true); //38
   chassis.pid_wait(); 
 
   intake.move(127);
@@ -769,6 +797,7 @@ void KalahariSkills(){
   
   tongue.set(false);
   chassis.pid_wait();
+   chassis.pid_turn_set(-3, TURN_SPEED);
 
   
 
@@ -896,4 +925,73 @@ void KalahariSkills(){
   // ramp.move(0);
   // flipper.move(0);
 
+}
+
+void twoin(){
+  chassis.pid_drive_set(2, DRIVE_SPEED, false);
+  chassis.pid_wait();
+}
+
+void sevenBallElim(){
+  chassis.drive_imu_reset();
+
+  intake.move(127);
+  ramp.move(63);
+
+  chassis.pid_drive_set(15, DRIVE_SPEED, true); //going forward
+  chassis.pid_wait();
+
+  /*
+  chassis.pid_turn_set(45, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(10, 45, false);
+  chassis.pid_wait();
+  */
+
+  tongue.set(true);
+
+  chassis.pid_drive_set(10, 45, false);//ORIG 9
+  chassis.pid_wait();
+
+  pros::delay(2000);
+
+  intake.move(0);
+  ramp.move(0);
+  tongue.set(false);
+
+  chassis.drive_imu_reset();
+
+  chassis.pid_turn_set(95, TURN_SPEED);
+  chassis.pid_wait();
+  
+  chassis.pid_drive_set(34.5, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  chassis.drive_imu_reset();
+  
+  chassis.pid_turn_set(45, TURN_SPEED);
+  chassis.pid_wait(); //align with right tube
+
+  tongue.set(true);
+  intake.move(127);
+
+  chassis.pid_drive_set(15, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  ramp.move(127);
+  pros::delay(2500);
+  ramp.move(0);  //get 3 red balls from within the right tube
+
+  chassis.pid_drive_set(-27.5, DRIVE_SPEED, true);
+  chassis.pid_wait();
+
+  ramp.move(127);
+  flipper.move(127);
+  pros::delay(5000);
+  intake.move(0);
+  ramp.move(0);
+  flipper.move(0);  //score into long goal
+
+  tongue.set(false);  
 }

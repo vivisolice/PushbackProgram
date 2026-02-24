@@ -82,11 +82,14 @@ void initialize() {
       // {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
       // {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
         
-        {"Kalahari Skills Auton", KalahariSkills}, 
+ 
         {"New Right AWP route taken from the newSkillsAuton", AWPfromSkillsRight},
+        {"Kalahari Skills Auton", KalahariSkills},
         {"New Left AWP route taken from the newSkillsAuton", AWPfromSkillsLeft},
         {"New Updated Right AWP Route 2026 \nGoes to the middle then side", newrightAWP},
         {"New Updated Left AWP Route 2026 \nGoes to the middle then side", newleftAWP},
+        {"2 inches", twoin},
+        {"7 Ball Elim", sevenBallElim},
   });
 
   // Initialize chassis and auton selector
@@ -317,7 +320,6 @@ void opcontrol() {
 
 }
 
-
 void AWPfromSkillsRight();
 void AWPfromSkillsLeft();
 void newSkillsAuton();
@@ -325,4 +327,6 @@ void newrightAWP();
 void newleftAWP();
 void KalahariSkills();
 void kalahariSkills2();
+void twoin();
+void sevenBallElim();
 

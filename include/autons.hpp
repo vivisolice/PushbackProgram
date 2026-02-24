@@ -21,3 +21,5 @@ void AWPfromSkillsLeft();
 void newrightAWP();
 void newleftAWP();
 void KalahariSkills();
+void twoin();
+void sevenBallElim();
