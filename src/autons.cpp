@@ -396,7 +396,7 @@ void AWPfromSkillsRight(){ //AWP used for Battle of the Bridge, code from newSki
 
   //take out all balls from right tube
   ramp.move(78);
-  pros::delay(1250);
+  pros::delay(1000);
   intake.move(0);
 
   chassis.pid_turn_set(90, TURN_SPEED);
@@ -407,7 +407,7 @@ void AWPfromSkillsRight(){ //AWP used for Battle of the Bridge, code from newSki
 
   ramp.move(127);
   flipper.move(127);
-  pros::delay(3500);
+  pros::delay(1000);
   intake.move(0);
   ramp.move(0);
   flipper.move(0);
@@ -433,7 +433,7 @@ void AWPfromSkillsRight(){ //AWP used for Battle of the Bridge, code from newSki
 
   intake.move(-127);  //score balls into lower center goal
   ramp.move(-127);
-  pros::delay(3500);
+  pros::delay(1500);
   intake.move(0);
   ramp.move(0);
 
@@ -658,6 +658,7 @@ void KalahariSkills(){
 
   chassis.pid_turn_set(236, TURN_SPEED);
   chassis.pid_wait(); // turn towards middle 
+  ramp.move(127);
   pros::delay(300);
 
   tongue.set(false);
@@ -997,7 +998,9 @@ void sevenBallElim(){
   intake.move(63);
   
   chassis.pid_drive_set(32.25, DRIVE_SPEED, true); //drives forward to the tube area
+  ramp.move(127);
   chassis.pid_wait();
+
 
   chassis.drive_imu_reset();
   
