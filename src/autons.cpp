@@ -853,7 +853,7 @@ void KalahariSkills(){
 
   flipper.move(0);
 
-  chassis.pid_drive_set(40, 127, true); //38
+  chassis.pid_drive_set(32, 127, true); //38
   chassis.pid_wait(); 
 
   intake.move(127);
