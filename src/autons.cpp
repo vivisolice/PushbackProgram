@@ -627,7 +627,7 @@ void newleftAWP(){
 void KalahariSkills(){
   chassis.drive_imu_reset();
 
-  chassis.pid_drive_set(28, DRIVE_SPEED, true);
+  chassis.pid_drive_set(29, DRIVE_SPEED, true);
   chassis.pid_wait();
 
   chassis.pid_turn_set(90, TURN_SPEED);
@@ -643,10 +643,10 @@ void KalahariSkills(){
   //take out all balls from right tube
   ramp.move(127); //83
   pros::delay(2500);
-  chassis.pid_drive_set(-2, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-1, DRIVE_SPEED, true);
   chassis.pid_wait();
   ramp.move(83); //new
-  chassis.pid_drive_set(2, DRIVE_SPEED, true);
+  chassis.pid_drive_set(1, DRIVE_SPEED, true);
   pros::delay(1000);
   ramp.move(0);
   intake.move(0); //new
@@ -664,13 +664,13 @@ void KalahariSkills(){
   tongue.set(false);
   chassis.pid_wait();  
     
-  chassis.pid_drive_set(42.5, DRIVE_SPEED, true);
+  chassis.pid_drive_set(43, DRIVE_SPEED, true); //42.5
   chassis.pid_wait(); //move foward
 
   chassis.pid_turn_set(295, TURN_SPEED); //originally 292
   chassis.pid_wait(); // turn towards opp side 
   
-  chassis.pid_drive_set(56, DRIVE_SPEED, true); // originally 56.5
+  chassis.pid_drive_set(59.75, DRIVE_SPEED, true); // originally 58.5 as of 3/4/26
   chassis.pid_wait(); //move foward
 
   chassis.pid_turn_set(268.5, TURN_SPEED);
@@ -763,25 +763,30 @@ void KalahariSkills(){
   chassis.pid_turn_set(180, TURN_SPEED);
   chassis.pid_wait(); //turn towads left side 
 
-  chassis.pid_drive_set(85, DRIVE_SPEED, true); //82
+  chassis.pid_drive_set(85, DRIVE_SPEED, true); //85.5
   chassis.pid_wait(); // move foward 
 
-  chassis.pid_turn_set(265, TURN_SPEED);
+  intake.move(-127);
+  ramp.move(-127);
+  flipper.move(-127);
+  pros::delay(1500);
+
+  chassis.pid_turn_set(267, TURN_SPEED); //265
   chassis.pid_wait(); //turn towads 3rd tube
 
   //opposite side
   
-    pros::delay(001);
+  pros::delay(001);
   intake.move(-127);
   ramp.move(-127);
   flipper.move(-127);
   tongue.set(true);    ///checkkkk
   intake.move(127);
-  chassis.pid_drive_set(16, DRIVE_SPEED, true);
+  chassis.pid_drive_set(16.75, DRIVE_SPEED, true); //17
   chassis.pid_wait(); // move foward
   ramp.move(83);
   pros::delay(3000); 
-  chassis.pid_drive_set(-2, DRIVE_SPEED, true);
+  chassis.pid_drive_set(-1, DRIVE_SPEED, true);
   chassis.pid_wait();
   chassis.pid_drive_set(1, DRIVE_SPEED, true);
   pros::delay(1250);
@@ -798,6 +803,9 @@ void KalahariSkills(){
   chassis.pid_wait();
 
   chassis.pid_drive_set(34.5, DRIVE_SPEED, true); //orig 44.5
+  intake.move(127);
+  ramp.move(127);
+  flipper.move(127);
   chassis.pid_wait(); //move foward
 
   chassis.pid_turn_set(85, TURN_SPEED);
@@ -807,11 +815,31 @@ void KalahariSkills(){
   ramp.move(83);
   flipper.move(127);
 
-  chassis.pid_drive_set(77, TURN_SPEED, true);
+  chassis.pid_drive_set(60, TURN_SPEED, true); //77
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(175, TURN_SPEED);
+  chassis.pid_wait();
+
+  intake.move(-127);
+  ramp.move(-127);
+  flipper.move(-127);
+  pros::delay(3000);
+
+  chassis.pid_turn_set(85, TURN_SPEED);
+  chassis.pid_wait();
+
+  intake.move(127);
+  ramp.move(127);
+  flipper.move(127);
+
+  chassis.pid_drive_set(17, TURN_SPEED, true); //experimental
   chassis.pid_wait();
 
   chassis.pid_turn_set(10, TURN_SPEED);
   chassis.pid_wait(); // turn towards park zone
+
+  tongue.set(true); //new
 
   chassis.pid_wait();
   chassis.pid_drive_set(15, 127, true); //10
